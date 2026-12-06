@@ -1,13 +1,4 @@
-import mock01 from "../assets/images/mock01.png";
-import mock02 from "../assets/images/mock02.png";
-import mock04 from "../assets/images/mock04.png";
-import aws_mock01 from "../assets/images/aws_mock01.png";
-import aws_mock02 from "../assets/images/aws_mock02.png";
-import ml_mock01 from "../assets/images/ml_mock01.png";
-import ml_mock02 from "../assets/images/ml_mock02.png";
 import triage_ai from "../assets/images/triage_ai.png";
-import bhartix from "../assets/images/bhartix.jpg";
-import doc_stream from "../assets/images/doc_stream.jpg";
 import agent_gate from "../assets/images/agent_gate.png";
 import rag_data_plane from "../assets/images/rag_data_plane.png";
 
@@ -26,6 +17,11 @@ export interface VideoWalkthrough {
   isPlaceholder?: boolean;
 }
 
+export interface ProjectKpi {
+  value: string;
+  label: string;
+}
+
 export interface FlagshipProject {
   id: string;
   index: string;
@@ -34,7 +30,7 @@ export interface FlagshipProject {
   description: string;
   repoUrl: string;
   liveUrl?: string;
-  metrics: string[];
+  kpis: ProjectKpi[];
   tech: string[];
   thumbnail?: string;
   videos: VideoWalkthrough[];
@@ -52,9 +48,9 @@ export interface ArchiveProject {
   name: string;
   category: Exclude<ArchiveCategory, "All">;
   description: string;
-  url: string;
+  repoUrl?: string;
+  liveUrl?: string;
   tech: string[];
-  thumbnail: string;
 }
 
 export const INTRO_VIDEO: VideoWalkthrough = {
@@ -76,27 +72,23 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: "RAG Data Plane",
     tagline: "Multi-tenant RAG ingestion & retrieval API on AWS",
     description:
-      "Multi-tenant RAG ingestion and retrieval API on AWS, where tenant and role isolation is enforced by Postgres row-level security instead of application code. A CI leak matrix asks every eval question as six tenant and role personas: 1,140 requests, 0 leaks, and a deliberately broken policy fails it. Every quote is checked against the source text: 30 of 30 unanswerable questions refused, 98.0% citation validity. A 300-case prompt-injection eval with a measured run-to-run noise floor cut attack success from 6.6% to 0.8% (McNemar p=0.0455): span-level PDF sanitization with 0.00% false positives on a real FDA corpus, plus a query-time classifier that removed 75 poisoned contexts and lost zero honest answers.",
+      "Multi-tenant RAG on AWS enforced by Postgres Row-Level Security (not app code) with span-level PDF sanitization (0.00% FP on an FDA corpus) and quote-checked abstention.",
     repoUrl: "https://github.com/chetanchandane/rag-data-plane",
-    metrics: [
-      "1,140 leak-matrix requests · 0 leaks",
-      "6.6% → 0.8% injection ASR (p=0.0455)",
-      "98.0% citation validity · 30/30 refused",
+    kpis: [
+      { value: "0 / 1,140", label: "Cross-tenant leaks" },
+      { value: "6.6% → 0.8%", label: "Prompt-injection ASR (p=0.0455)" },
+      { value: "98.0%", label: "Citation validity · 30/30 refused" },
     ],
     tech: [
       "Python",
       "FastAPI",
       "AWS Lambda",
-      "S3",
-      "SQS",
-      "API Gateway",
+      "S3 · SQS",
       "Bedrock",
       "Cohere Rerank",
-      "Neon Postgres",
-      "pgvector",
+      "Neon Postgres · pgvector",
       "Terraform",
       "OpenTelemetry",
-      "GitHub OIDC",
     ],
     thumbnail: rag_data_plane,
     videos: [
@@ -141,21 +133,19 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: "Agent Gate",
     tagline: "Deterministic CI regression gate for LLM agent policies",
     description:
-      "An improver LLM proposes edits to an agent's versioned policy files, and a deterministic gate accepts one only if it improves a dev set, breaks nothing in a protected safeguard set, holds on a hidden holdout set, and stays within cost and latency budgets. Lifted dev pass rate from 80% to 94% and safeguards from 83% to 100%, while rejecting 6 candidate edits, including 3 deliberately bad hand-written policies. Runs as a GitHub Actions check on every policy PR.",
+      "GitHub Actions regression gate for versioned LLM agent policies — accepts edits only when dev pass rate improves, protected safeguards hold, and cost/latency stay in budget.",
     repoUrl: "https://github.com/chetanchandane/agent-gate",
-    metrics: [
-      "Dev pass rate 80% → 94%",
-      "Safeguards 83% → 100%",
-      "6/6 bad & adversarial edits blocked",
+    kpis: [
+      { value: "80% → 94%", label: "Dev pass rate" },
+      { value: "83% → 100%", label: "Safeguard pass rate" },
+      { value: "6 / 6", label: "Bad & adversarial PRs blocked" },
     ],
     tech: [
       "Python",
       "LangGraph",
       "Claude",
       "OpenTelemetry",
-      "pytest",
-      "mypy",
-      "ruff",
+      "pytest · mypy · ruff",
       "GitHub Actions",
       "uv",
     ],
@@ -192,13 +182,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     tagline: "Runtime observability, tool-call guardrails & cost proxy",
     // TODO: Replace with real Agent Sidecar copy, repo URL, and verified metrics
     description:
-      "Lightweight out-of-process sidecar proxy that sits in front of production LLM agent tool calls to enforce schema validation, per-session token/spend circuit breakers, and zero-overhead OpenTelemetry trace emission without coupling guardrail logic to the agent framework.",
+      "Out-of-process sidecar proxy enforcing tool-call schema validation, per-session spend circuit breakers, and span-level OpenTelemetry instrumentation without touching agent code.",
     // TODO: Replace with real Agent Sidecar repo URL
     repoUrl: "https://github.com/chetanchandane",
-    metrics: [
-      "<12ms p95 proxy overhead",
-      "100% tool-schema & spend cap enforcement",
-      "Zero-code OTel span capture",
+    kpis: [
+      { value: "<12ms", label: "p95 proxy overhead" },
+      { value: "100%", label: "Tool-schema & spend enforcement" },
+      { value: "0-code", label: "OpenTelemetry span capture" },
     ],
     tech: [
       "Python",
@@ -240,12 +230,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: "Triage AI",
     tagline: "Cyclic LangGraph clinical message triage with HITL safety",
     description:
-      "Autonomous multi-agent system (cyclic LangGraph) that triages patient portal messages, grounding every decision in patient history and hospital policy. Hit 100% safety recall and 84% fewer false positives vs a keyword baseline across 189 labeled messages, catching 27/27 adversarial traps and traced over 640 runs in LangSmith.",
+      "Cyclic LangGraph clinical triage agent grounded in patient history and hospital policy via MCP tools with human-in-the-loop interrupts, traced across 640 LangSmith runs.",
     repoUrl: "https://github.com/chetanchandane/TriageAI",
-    metrics: [
-      "100% safety recall (159 messages)",
-      "84% fewer false positives vs baseline",
-      "27/27 adversarial traps caught · 640 runs",
+    kpis: [
+      { value: "100%", label: "Safety recall (159 msgs)" },
+      { value: "-84%", label: "False positives vs baseline" },
+      { value: "27 / 27", label: "Adversarial traps caught" },
     ],
     tech: [
       "LangGraph",
@@ -254,7 +244,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "ChromaDB",
       "Supabase",
       "LangSmith",
-      "Streamlit",
       "Pydantic",
     ],
     thumbnail: triage_ai,
@@ -291,128 +280,103 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     name: "DocStream — Distributed AI Doc Pipeline",
     category: "RAG & Distributed AI",
     description:
-      "Event-driven document-intelligence platform: a FastAPI gateway streams documents over Kafka to scalable Python microservices that extract, embed, classify, and summarize, then serves grounded, cited RAG answers through a CQRS read API with transactional outbox, idempotent consumers, and dead-letter retries.",
-    url: "https://github.com/chetanchandane/doc-stream",
+      "Kafka-backed document pipeline with transactional outbox, idempotent extract/embed workers, and a CQRS RAG read API serving cited answers.",
+    repoUrl: "https://github.com/chetanchandane/doc-stream",
     tech: [
       "Python",
       "FastAPI",
       "Kafka",
       "Kubernetes",
-      "Helm",
       "PostgreSQL",
       "Qdrant",
       "Claude",
-      "Prometheus",
     ],
-    thumbnail: doc_stream,
   },
   {
     id: "clinical-rag",
     name: "Clinical Trial Compliance RAG",
     category: "RAG & Distributed AI",
     description:
-      "Production RAG over FDA/ICH regulatory documents that answers compliance questions with fully source-cited answers. HyDE + hybrid BM25/dense search, RRF fusion, and Cohere reranking lift Context Precision +37% and Recall +24%; a Ragas CI gate blocks regressing deploys.",
-    url: "https://github.com/chetanchandane/rag",
+      "FDA/ICH regulatory RAG lifting Context Precision +37% and Recall +24% via HyDE + RRF + Cohere rerank, gated in CI by Ragas across 294 eval queries.",
+    repoUrl: "https://github.com/chetanchandane/rag",
     tech: [
       "FastAPI",
       "Claude",
       "Qdrant",
-      "OpenAI Embeddings",
-      "BM25",
-      "HyDE",
+      "BM25 · HyDE",
       "Cohere Rerank",
       "Ragas",
       "LangSmith",
-      "GitHub Actions",
     ],
-    thumbnail: mock04,
   },
   {
     id: "bhartix",
     name: "BhartiX — Export Trade Platform",
     category: "Commercial",
     description:
-      "A commercial website built end to end for a real client — BhartiX, a government-certified Indian agri-exporter. Product catalog, company profile, quote-request flows, and an admin portal designed and shipped to production.",
-    url: "https://bhartix.com",
+      "Production B2B export storefront, quote-request workflows, and admin portal shipped end-to-end for a certified Indian agri-exporter.",
+    liveUrl: "https://bhartix.com",
     tech: ["React", "TypeScript", "Vite", "Responsive Web", "SEO"],
-    thumbnail: bhartix,
   },
   {
     id: "nutri-ai",
     name: "Nutri AI — Serverless Vision Nutrition",
     category: "RAG & Distributed AI",
     description:
-      "Serverless nutrition platform that analyzes food images and calculates nutrients using React, AWS Rekognition + Textract, DynamoDB, Cognito, and GPT-4o, provisioned with Terraform.",
-    url: "https://github.com/chetanchandane/cloud-native-aws-application",
+      "Serverless meal analyzer extracting food labels via AWS Rekognition + Textract and generating macro insights with GPT-4o on Terraform-managed infra.",
+    repoUrl: "https://github.com/chetanchandane/cloud-native-aws-application",
     tech: [
       "React",
       "AWS Lambda",
-      "API Gateway",
       "DynamoDB",
-      "Cognito",
-      "Rekognition",
-      "Textract",
+      "Rekognition · Textract",
       "GPT-4o",
       "Terraform",
     ],
-    thumbnail: mock01,
   },
   {
     id: "git2blog",
     name: "Git2Blog Agentic AI",
     category: "RAG & Distributed AI",
     description:
-      "Automated LangGraph pipeline that analyzes GitHub repositories, summarizes architecture components, generates technical blog posts, and publishes them directly to DEV.to.",
-    url: "https://github.com/chetanchandane/agentic-github2blog",
-    tech: [
-      "Python",
-      "FastAPI",
-      "LangGraph",
-      "LangChain",
-      "OpenAI",
-      "GitHub API",
-      "Dev.to API",
-    ],
-    thumbnail: mock02,
+      "Multi-node LangGraph workflow that ingests a GitHub repository, summarizes core modules, drafts a Markdown post, and publishes to DEV.to.",
+    repoUrl: "https://github.com/chetanchandane/agentic-github2blog",
+    tech: ["Python", "FastAPI", "LangGraph", "OpenAI", "GitHub API", "Dev.to API"],
   },
   {
     id: "aws-secureops",
     name: "AWS SecureOps: Infrastructure Automation",
     category: "Cloud & DevOps",
     description:
-      "One-command provisioning, configuration, and secure secret injection into a cloud VM using Terraform, Ansible, Bash, and a Flask mock vault for secret retrieval.",
-    url: "https://github.com/chetanchandane/ansible-bash-terraform-automation",
+      "One-command EC2 provisioning, OS hardening, and dynamic secret injection automated with Terraform, Ansible, Bash, and a Flask vault.",
+    repoUrl: "https://github.com/chetanchandane/ansible-bash-terraform-automation",
     tech: ["Terraform", "Ansible", "Bash", "Flask", "AWS EC2"],
-    thumbnail: aws_mock02,
   },
   {
     id: "aws-ecr-blog",
     name: "AWS Containerized Blog",
     category: "Cloud & DevOps",
     description:
-      "Containerized WordPress and MySQL stack using Docker with a reproducible deployment pipeline through AWS Elastic Container Registry (ECR).",
-    url: "https://github.com/chetanchandane/aws-ecr-docker",
+      "Dockerized WordPress + MySQL stack with an automated container build and registry push workflow through AWS ECR.",
+    repoUrl: "https://github.com/chetanchandane/aws-ecr-docker",
     tech: ["Docker", "WordPress", "MySQL", "AWS ECR"],
-    thumbnail: aws_mock01,
   },
   {
     id: "style-transfer",
     name: "Deep Learning Image Synthesis",
     category: "ML",
     description:
-      "Deep learning implementation using the VGG19 CNN architecture to perform Neural Style Transfer, optimizing content and style loss functions via PyTorch.",
-    url: "https://github.com/chetanchandane/machine-learning-style-transfer",
-    tech: ["PyTorch", "VGG19", "CNN", "Neural Style Transfer"],
-    thumbnail: ml_mock01,
+      "PyTorch Neural Style Transfer optimizing perceptual content and Gram-matrix style losses over a pretrained VGG19 backbone.",
+    repoUrl: "https://github.com/chetanchandane/machine-learning-style-transfer",
+    tech: ["PyTorch", "VGG19", "CNN", "Computer Vision"],
   },
   {
     id: "california-housing",
     name: "California Housing: KDD Analytics Pipeline",
     category: "ML",
     description:
-      "End-to-end KDD data science pipeline analyzing California housing trends through spatial outlier detection (DBSCAN/LOF), multi-cluster segmentation, and predictive regression.",
-    url: "https://github.com/chetanchandane/CSCI-720-BDA-Project-G1",
-    tech: ["Python", "scikit-learn", "Pandas", "DBSCAN", "LOF", "Regression"],
-    thumbnail: ml_mock02,
+      "Full KDD modeling pipeline combining DBSCAN/LOF spatial outlier filtering, multi-cluster segmentation, and predictive regression.",
+    repoUrl: "https://github.com/chetanchandane/CSCI-720-BDA-Project-G1",
+    tech: ["Python", "scikit-learn", "Pandas", "DBSCAN · LOF"],
   },
 ];

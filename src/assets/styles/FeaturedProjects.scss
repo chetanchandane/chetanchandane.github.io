@@ -21,51 +21,40 @@
 }
 
 .flagship-card__header {
-  padding: 22px 20px;
-  cursor: pointer;
-  outline: none;
-  transition: background-color var(--ease);
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  &:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--border-strong);
-  }
+  padding: 22px 18px;
 }
 
 .flagship-card__top-row {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .flagship-card__title-group {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
 }
 
 .flagship-card__index {
   font-family: var(--mono);
   font-size: 0.78rem;
-  color: var(--muted);
-  padding-top: 5px;
+  color: var(--status-green);
+  padding-top: 6px;
   flex-shrink: 0;
 }
 
 .flagship-card__title {
   font-family: var(--serif);
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   font-weight: 500;
   margin: 0 0 3px;
   color: var(--text);
 }
 
 .flagship-card__tagline {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 
@@ -80,12 +69,12 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 12px;
+  padding: 8px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text-dim);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
 
   &:hover {
@@ -94,17 +83,47 @@
   }
 }
 
-.flagship-card__toggle {
+/* High-visibility, inviting Walkthrough CTA button so founders never scroll past it */
+.flagship-card__walkthrough-cta {
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 500;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+  color: #ecfdf5;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(16, 185, 129, 0.14);
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease),
+    transform var(--ease), box-shadow var(--ease);
+
+  &:hover {
+    background: var(--status-green);
+    border-color: var(--status-green);
+    color: #052216;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+  }
+
+  &.is-open {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: none;
+
+    &:hover {
+      background: #ffffff;
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 .flagship-card__chevron {
@@ -115,31 +134,46 @@
   }
 }
 
-.flagship-card__metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+/* Highlighted numeric KPI strip directly in front of founders */
+.flagship-card__kpis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   margin-bottom: 14px;
 }
 
-.metric-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--status-green-bg);
-  border: 1px solid var(--status-green-border);
-  color: #6ee7b7;
+.kpi-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  background: rgba(11, 11, 12, 0.85);
+}
+
+.kpi-block__value {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #6ee7b7;
+  letter-spacing: -0.02em;
+}
+
+.kpi-block__label {
+  font-size: 0.76rem;
+  color: var(--muted);
   line-height: 1.3;
 }
 
 .flagship-card__desc {
-  font-size: 0.93rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--text-dim);
   margin-bottom: 14px;
+  max-width: 78ch;
 }
 
 .flagship-card__tech {
@@ -181,7 +215,7 @@
 }
 
 .video-drawer__label {
-  padding: 14px 20px 0;
+  padding: 14px 18px 0;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -193,7 +227,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
-  padding: 14px 20px 24px;
+  padding: 14px 18px 22px;
 }
 
 .video-card {
@@ -320,9 +354,19 @@
   justify-content: flex-start;
 }
 
+@media (min-width: 640px) {
+  .flagship-card__kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .flagship-card__walkthrough-cta {
+    flex: 0 0 auto;
+  }
+}
+
 @media (min-width: 768px) {
   .flagship-card__header {
-    padding: 28px 28px;
+    padding: 26px 28px;
   }
 
   .flagship-card__top-row {

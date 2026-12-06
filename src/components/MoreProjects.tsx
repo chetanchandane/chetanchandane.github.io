@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Globe } from "lucide-react";
 import { ARCHIVE_PROJECTS, ArchiveCategory } from "../data/projects";
 import { AppPath } from "../hooks/useRoute";
 import "../assets/styles/MoreProjects.scss";
@@ -40,8 +40,8 @@ function MoreProjects({ onNavigate }: MoreProjectsProps) {
           <span className="eyebrow">Project Archive</span>
           <h1>More Projects</h1>
           <p className="section-sub">
-            Additional distributed systems, earlier RAG prototypes, client web builds,
-            cloud infrastructure automation, and ML experiments.
+            Additional distributed systems, earlier RAG pipelines, commercial builds,
+            cloud automation, and ML experiments.
           </p>
         </div>
 
@@ -60,37 +60,52 @@ function MoreProjects({ onNavigate }: MoreProjectsProps) {
         </div>
 
         <div className="more-projects__grid">
-          {filtered.map((project) => (
-            <article key={project.id} className="archive-card">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                className="archive-card__thumb"
-              >
-                <img src={project.thumbnail} alt={project.name} loading="lazy" />
-              </a>
-
-              <div className="archive-card__body">
-                <div className="archive-card__meta">
+          {filtered.map((project) => {
+            const primaryUrl = project.liveUrl || project.repoUrl;
+            return (
+              <article key={project.id} className="archive-card">
+                <div className="archive-card__top">
                   <span className="archive-card__category">{project.category}</span>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="archive-card__link"
-                    aria-label={`Open ${project.name}`}
-                  >
-                    <ExternalLink size={15} />
-                  </a>
+                  <div className="archive-card__links">
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="archive-card__pill"
+                        aria-label={`${project.name} GitHub`}
+                      >
+                        <Github size={13} />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="archive-card__pill archive-card__pill--live"
+                        aria-label={`${project.name} Live site`}
+                      >
+                        <Globe size={13} />
+                        <span>Live</span>
+                        <ExternalLink size={11} />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <h2>
-                  <a href={project.url} target="_blank" rel="noreferrer">
-                    {project.name}
-                  </a>
+                  {primaryUrl ? (
+                    <a href={primaryUrl} target="_blank" rel="noreferrer">
+                      {project.name}
+                    </a>
+                  ) : (
+                    project.name
+                  )}
                 </h2>
-                <p>{project.description}</p>
+
+                <p className="archive-card__desc">{project.description}</p>
 
                 <div className="archive-card__tech">
                   {project.tech.map((t) => (
@@ -99,9 +114,9 @@ function MoreProjects({ onNavigate }: MoreProjectsProps) {
                     </span>
                   ))}
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

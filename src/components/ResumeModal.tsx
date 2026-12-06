@@ -207,7 +207,7 @@ function ResumeModal({ open, onClose }: ResumeModalProps) {
                 {FLAGSHIP_PROJECTS.map((proj) => (
                   <div key={proj.id} className="resume-html-fallback__item">
                     <strong>{proj.name}</strong> — {proj.tagline}
-                    <p>{proj.metrics.join(" · ")}</p>
+                    <p>{proj.kpis.map((k) => `${k.value} ${k.label}`).join(" · ")}</p>
                   </div>
                 ))}
               </div>

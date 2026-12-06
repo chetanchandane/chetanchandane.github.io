@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronDown, ExternalLink, Play, Video, ArrowRight } from "lucide-react";
+import { ChevronDown, ExternalLink, Play, ArrowRight } from "lucide-react";
 import { FLAGSHIP_PROJECTS, VideoWalkthrough } from "../data/projects";
 import { AppPath } from "../hooks/useRoute";
 import "../assets/styles/FeaturedProjects.scss";
@@ -37,9 +37,8 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
           <span className="eyebrow">Flagship Systems</span>
           <h2>Production AI &amp; Eval Systems</h2>
           <p className="section-sub">
-            Four core systems demonstrating tenant-isolated RAG, deterministic policy gates,
-            runtime agent guardrails, and safety-first triage. Tap any project to inspect
-            walkthrough videos.
+            Verified numbers first — tap <strong>Watch Walkthroughs</strong> on any system
+            to inspect the architecture and live eval runs.
           </p>
         </div>
 
@@ -53,20 +52,7 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                 key={project.id}
                 className={`flagship-card${isExpanded ? " is-expanded" : ""}`}
               >
-                <div
-                  className="flagship-card__header"
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isExpanded}
-                  aria-controls={panelId}
-                  onClick={() => toggleProject(project.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      toggleProject(project.id);
-                    }
-                  }}
-                >
+                <div className="flagship-card__header">
                   <div className="flagship-card__top-row">
                     <div className="flagship-card__title-group">
                       <span className="flagship-card__index">{project.index}</span>
@@ -82,29 +68,40 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                         target="_blank"
                         rel="noreferrer"
                         className="flagship-card__repo"
-                        onClick={(e) => e.stopPropagation()}
                         aria-label={`${project.name} GitHub repository`}
                       >
                         <span>GitHub</span>
                         <ExternalLink size={13} />
                       </a>
 
-                      <span className="flagship-card__toggle">
-                        <Video size={14} />
-                        <span>Walkthroughs ({project.videos.length})</span>
+                      <button
+                        type="button"
+                        className={`flagship-card__walkthrough-cta${isExpanded ? " is-open" : ""}`}
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={() => toggleProject(project.id)}
+                      >
+                        <Play size={13} fill="currentColor" />
+                        <span>
+                          {isExpanded
+                            ? `Hide Walkthroughs (${project.videos.length})`
+                            : `Watch Walkthroughs (${project.videos.length})`}
+                        </span>
                         <ChevronDown
-                          size={16}
+                          size={15}
                           className={`flagship-card__chevron${isExpanded ? " rotated" : ""}`}
                         />
-                      </span>
+                      </button>
                     </div>
                   </div>
 
-                  <div className="flagship-card__metrics">
-                    {project.metrics.map((metric) => (
-                      <span key={metric} className="metric-pill">
-                        {metric}
-                      </span>
+                  {/* Result-driven numeric KPI strip directly visible to founders */}
+                  <div className="flagship-card__kpis">
+                    {project.kpis.map((kpi) => (
+                      <div key={kpi.label} className="kpi-block">
+                        <strong className="kpi-block__value">{kpi.value}</strong>
+                        <span className="kpi-block__label">{kpi.label}</span>
+                      </div>
                     ))}
                   </div>
 
@@ -127,7 +124,7 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                 >
                   <div className="video-drawer__inner">
                     <div className="video-drawer__label">
-                      <span>Walkthrough Videos — tap to open floating player</span>
+                      <span>Walkthrough Videos — tap any video to watch in floating PiP</span>
                     </div>
                     <div className="video-drawer__grid">
                       {project.videos.map((video) => {

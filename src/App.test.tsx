@@ -30,9 +30,9 @@ test("renders landing page with 4 flagship projects and hides archive projects",
 test("expands project walkthrough drawer and opens PiP / Theater player with speed controls", () => {
   render(<App />);
 
-  // Click Agent Gate header to expand its walkthrough drawer
-  const agentGateBtn = screen.getByRole("button", { name: /Agent Gate/i });
-  fireEvent.click(agentGateBtn);
+  // Expand Agent Gate walkthroughs via its Watch Walkthroughs CTA
+  const walkthroughButtons = screen.getAllByRole("button", { name: /Watch Walkthroughs/i });
+  fireEvent.click(walkthroughButtons[0]);
 
   const videoCard = screen.getByRole("button", {
     name: /R1–R4 Deterministic Acceptance Pipeline/i,

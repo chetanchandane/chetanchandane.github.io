@@ -58,64 +58,40 @@
 .more-projects__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
 }
 
 .archive-card {
   display: flex;
   flex-direction: column;
+  padding: 22px 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow: hidden;
-  transition: border-color var(--ease), transform var(--ease);
+  transition: border-color var(--ease), background-color var(--ease);
 
   &:hover {
     border-color: var(--border-strong);
-    transform: translateY(-2px);
+    background: var(--surface-2);
   }
-}
-
-.archive-card__thumb {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-}
-
-.archive-card__body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 
   h2 {
     font-family: var(--serif);
-    font-size: 1.32rem;
-    margin: 0 0 10px;
-  }
+    font-size: 1.3rem;
+    margin: 0 0 8px;
 
-  p {
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--muted);
-    margin-bottom: 16px;
+    a:hover {
+      color: #ffffff;
+    }
   }
 }
 
-.archive-card__meta {
+.archive-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .archive-card__category {
@@ -126,12 +102,46 @@
   color: var(--status-green);
 }
 
-.archive-card__link {
-  color: var(--muted);
+.archive-card__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.archive-card__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-dim);
 
   &:hover {
+    border-color: var(--border-strong);
     color: var(--text);
   }
+
+  &--live {
+    border-color: var(--status-green-border);
+    background: var(--status-green-bg);
+    color: #6ee7b7;
+
+    &:hover {
+      border-color: var(--status-green);
+      color: #ecfdf5;
+    }
+  }
+}
+
+.archive-card__desc {
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin-bottom: 16px;
 }
 
 .archive-card__tech {
@@ -144,5 +154,9 @@
 @media (min-width: 768px) {
   .more-projects__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .archive-card {
+    padding: 24px 24px;
   }
 }
