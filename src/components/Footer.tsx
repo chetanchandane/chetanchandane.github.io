@@ -1,21 +1,35 @@
 import React from "react";
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import EmailIcon from '@mui/icons-material/Email';
-import '../assets/styles/Footer.scss'
-import medium from '../assets/images/medium.png';
-import LinkedInBadge from './LinkedInBadge';
+import { Github, Linkedin, BookOpen, Mail } from "lucide-react";
+import { PROFILE } from "../data/portfolio";
+import LinkedInBadge from "./LinkedInBadge";
+import "../assets/styles/Footer.scss";
 
 function Footer() {
   return (
-    <footer>
-      <div>
-        <a href="https://github.com/chetanchandane" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-        <LinkedInBadge><a href="https://www.linkedin.com/in/chetanchandane/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon/></a></LinkedInBadge>
-        <a href="https://medium.com/@chetanchandane013" target="_blank" rel="noreferrer"><img src={medium} alt="Medium" style={{width: '27px', height: '27px'}} /></a>
-        <a href="mailto:chetanchandane.ai@gmail.com" aria-label="Email"><EmailIcon/></a>
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <div className="site-footer__brand">
+          <strong>Chetan Chandane</strong>
+          <span>AI Engineer · Production Agents &amp; Evals</span>
+        </div>
+
+        <div className="site-footer__links">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <Github size={17} />
+          </a>
+          <LinkedInBadge>
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <Linkedin size={17} />
+            </a>
+          </LinkedInBadge>
+          <a href={PROFILE.medium} target="_blank" rel="noreferrer" aria-label="Medium">
+            <BookOpen size={17} />
+          </a>
+          <a href={`mailto:${PROFILE.email}`} aria-label="Email">
+            <Mail size={17} />
+          </a>
+        </div>
       </div>
-      <p>A portfolio designed &amp; built by <a href="https://github.com/chetanchandane" target="_blank" rel="noreferrer">Chetan Chandane</a> with <span className="footer-heart">♥</span></p>
     </footer>
   );
 }

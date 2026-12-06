@@ -1,36 +1,33 @@
-import React from 'react';
-import '../assets/styles/Contact.scss';
-import EmailIcon from '@mui/icons-material/Email';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import NorthEastIcon from '@mui/icons-material/NorthEast';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
-import LinkedInBadge from './LinkedInBadge';
-
-const EMAIL = 'chetanchandane.ai@gmail.com';
+import React from "react";
+import { Mail, Linkedin, ArrowUpRight } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { PROFILE } from "../data/portfolio";
+import LinkedInBadge from "./LinkedInBadge";
+import "../assets/styles/Contact.scss";
 
 const CHANNELS = [
   {
-    key: 'email',
-    label: 'Email',
-    value: EMAIL,
-    href: `mailto:${EMAIL}`,
-    icon: <EmailIcon />,
+    key: "email",
+    label: "Email",
+    value: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
+    icon: <Mail size={18} />,
     external: false,
   },
   {
-    key: 'linkedin',
-    label: 'LinkedIn',
-    value: 'in/chetanchandane',
-    href: 'https://www.linkedin.com/in/chetanchandane/',
-    icon: <LinkedInIcon />,
+    key: "linkedin",
+    label: "LinkedIn",
+    value: "in/chetanchandane",
+    href: PROFILE.linkedin,
+    icon: <Linkedin size={18} />,
     external: true,
   },
   {
-    key: 'x',
-    label: 'X / Twitter',
-    value: '@ChetanCh1080',
-    href: 'https://x.com/ChetanCh1080',
+    key: "x",
+    label: "X / Twitter",
+    value: "@ChetanCh1080",
+    href: PROFILE.x,
     icon: <FontAwesomeIcon icon={faXTwitter} />,
     external: true,
   },
@@ -38,16 +35,16 @@ const CHANNELS = [
 
 function Contact() {
   return (
-    <div id="contact">
-      <div className="items-container contact-wrap">
+    <section className="page-section contact" id="contact">
+      <div className="section-inner">
         <div className="section-head">
           <span className="eyebrow">Get in touch</span>
-          <h1>Let's build something</h1>
+          <h2>Let&apos;s build something reliable</h2>
+          <p className="section-sub">
+            Hiring for AI Engineer (Production Agents &amp; Evals)? Reach out directly below —
+            I read everything and reply fast.
+          </p>
         </div>
-        <p className="contact-intro">
-          Have a project, a role, or just a good idea? The fastest way to reach me is below —
-          I read everything and reply quickly.
-        </p>
 
         <div className="contact-cards">
           {CHANNELS.map((c) => {
@@ -55,25 +52,27 @@ function Contact() {
               <a
                 className="contact-card"
                 href={c.href}
-                {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
               >
                 <span className="cc-icon">{c.icon}</span>
                 <span className="cc-text">
                   <span className="cc-label">{c.label}</span>
                   <span className="cc-value">{c.value}</span>
                 </span>
-                <NorthEastIcon className="cc-arrow" />
+                <ArrowUpRight size={16} className="cc-arrow" />
               </a>
             );
-            return c.key === 'linkedin' ? (
-              <LinkedInBadge key={c.key} block>{card}</LinkedInBadge>
+            return c.key === "linkedin" ? (
+              <LinkedInBadge key={c.key} block>
+                {card}
+              </LinkedInBadge>
             ) : (
               <React.Fragment key={c.key}>{card}</React.Fragment>
             );
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
