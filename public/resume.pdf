@@ -1,0 +1,120 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 5577 >>
+stream
+BT /F2 20 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 744 Tm (CHETAN CHANDANE) Tj ET
+BT /F2 10.5 Tf 0.060 0.480 0.340 rg 1 0 0 1 46 728 Tm (AI Engineer - Production Agents, Multi-Tenant RAG & Automated Evals) Tj ET
+BT /F1 8.8 Tf 0.350 0.350 0.400 rg 1 0 0 1 46 714 Tm (Rochester, NY  |  chetanchandane.ai@gmail.com  |  github.com/chetanchandane  |  linkedin.com/in/chetanchandane) Tj ET
+BT /F2 9.5 Tf 0.060 0.480 0.340 rg 1 0 0 1 46 692 Tm (SUMMARY) Tj ET
+0.820 0.820 0.850 RG 0.7 w 46 687 m 566 687 l S
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 673 Tm (AI Engineer \(MS CS, RIT\) specializing in production multi-agent systems, tenant-isolated RAG) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 660 Tm (pipelines, and deterministic CI evaluation gates. Proven track record shipping verifiable LLM) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 647 Tm (architectures on AWS and Azure alongside enterprise backend & observability systems.) Tj ET
+BT /F2 9.5 Tf 0.060 0.480 0.340 rg 1 0 0 1 46 622 Tm (FLAGSHIP AI ENGINEERING PROJECTS) Tj ET
+0.820 0.820 0.850 RG 0.7 w 46 617 m 566 617 l S
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 603 Tm (RAG Data Plane - Multi-Tenant RAG on AWS) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 378 603 Tm (Python · FastAPI · pgvector · Terraform) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 589 Tm (- Enforced multi-tenant and role isolation in Postgres Row-Level Security \(RLS\) rather than) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 576.5 Tm (  app code; verified with a 6-persona CI leak matrix across 1,140 requests with 0 cross-tenant) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 564.0 Tm (  leaks.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 551.5 Tm (- Built source-quote verification and strict abstention: 30/30 unanswerable queries refused) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 539.0 Tm (  and 98.0% citation validity; cut prompt-injection ASR from 6.6% to 0.8% \(McNemar p=0.0455\)) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 526.5 Tm (  with 0.00% FP on FDA PDFs.) Tj ET
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 510.0 Tm (Agent Gate - Deterministic Regression Gate for LLM Agents) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 412 510.0 Tm (Python · LangGraph · Claude · CI) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 496.0 Tm (- Built an automated policy evaluation harness gating PR changes across dev, protected) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 483.5 Tm (  safeguard, and hidden holdout sets under strict cost and latency budgets.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 471.0 Tm (- Lifted dev pass rate from 80% to 94% and safeguards from 83% to 100%, automatically) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 458.5 Tm (  rejecting 6 bad candidate edits including 3 deliberately adversarial policies in GitHub) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 446.0 Tm (  Actions.) Tj ET
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 429.5 Tm (Agent Sidecar - Runtime Guardrails & Cost Proxy) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 383 429.5 Tm (Python · FastAPI · MCP · OpenTelemetry) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 415.5 Tm (- Designed out-of-process sidecar proxy enforcing tool-call schema validation, per-session) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 403.0 Tm (  token/spend circuit breakers, and span-level OpenTelemetry instrumentation with <12ms p95) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 390.5 Tm (  overhead.) Tj ET
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 374.0 Tm (Triage AI - Cyclic LangGraph Clinical Triage System) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 354 374.0 Tm (LangGraph · Gemini 2.5 Pro · MCP · LangSmith) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 360.0 Tm (- Built cyclic LangGraph agent with human-in-the-loop interrupts and MCP tool decoupling) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 347.5 Tm (  across patient history and hospital policy ChromaDB RAG.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 335.0 Tm (- Achieved 100% safety recall across 159 safety-screened messages, 84% fewer false positives) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 322.5 Tm (  vs keyword baseline, and caught 27/27 adversarial traps across 640 traced LangSmith runs.) Tj ET
+BT /F2 9.5 Tf 0.060 0.480 0.340 rg 1 0 0 1 46 298.0 Tm (EXPERIENCE) Tj ET
+0.820 0.820 0.850 RG 0.7 w 46 293.0 m 566 293.0 l S
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 279.0 Tm (Full Stack Engineer Intern - Excellus Blue Cross Blue Shield) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 398 279.0 Tm (Sep 2025 - May 2026 | Rochester, NY) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 265.0 Tm (- Improved pharmacy queue operational efficiency by 15-20% by fixing cross-tab filter state) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 252.5 Tm (  clobbering and adding null-safe filtering in Angular / AG Grid.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 240.0 Tm (- Delivered UTC/DST-safe group renewal search end-to-end across Azure Cognitive Search and) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 227.5 Tm (  C#/.NET 8 projection services with 100% date accuracy.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 215.0 Tm (- Hardened RxCC Simulation API with explicit null-safety and HTTP 503 ProblemDetails) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 202.5 Tm (  connectivity guards; sunset legacy feature flags and stabilized Azure Pipelines CI.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3533 >>
+stream
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 744 Tm (Machine Learning Engineer - Rochester Institute of Technology) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 398 744 Tm (Dec 2024 - Jul 2025 | Rochester, NY) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 730 Tm (- Built reproducible Python ML, feature engineering, and predictive modeling workflows for a) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 717.5 Tm (  proteomics research team, turning experimental assays into benchmarked models.) Tj ET
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 701.0 Tm (Software Engineer - Vodafone Intelligent Solutions) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 407 701.0 Tm (Oct 2020 - Jun 2023 | Pune, India) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 687.0 Tm (- Engineered event-driven ServiceNow/ITSM automation via REST & webhooks, eliminating 30% of) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 674.5 Tm (  manual workflows across 5,000+ monthly incident and change requests.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 662.0 Tm (- Built CI/CD pipelines \(Jenkins, Git, Maven\) across 15+ microservices, achieving 25% faster) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 649.5 Tm (  deployments and a 99.5% build success rate.) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 637.0 Tm (- Designed ELK Stack observability dashboards and SLA alerting, cutting MTTR by 15% and) Tj ET
+BT /F1 9.3 Tf 0.180 0.180 0.220 rg 1 0 0 1 54 624.5 Tm (  preventing 50+ production incidents.) Tj ET
+BT /F2 9.5 Tf 0.060 0.480 0.340 rg 1 0 0 1 46 598.0 Tm (CORE TECHNICAL STACK) Tj ET
+0.820 0.820 0.850 RG 0.7 w 46 593.0 m 566 593.0 l S
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 579.0 Tm (Agent Orchestration & Guardrails: LangGraph, Anthropic Claude, Gemini 2.5 Pro, Model Context) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 566.0 Tm (Protocol \(MCP\), HITL Interrupt/Resume, Prompt-Injection Defense, Pydantic.) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 553.0 Tm (RAG & Hybrid Retrieval: PostgreSQL + pgvector, Row-Level Security \(RLS\), Hybrid BM25 + Dense) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 540.0 Tm (Search, RRF Fusion, Cohere Rerank, Citation Validation, Strict Abstention.) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 527.0 Tm (LLM Evaluation & Observability: CI Regression Gates, Holdout & Adversarial Suites, Cross-Tenant) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 514.0 Tm (Leak Matrices, Ragas, OpenTelemetry, LangSmith, pytest, mypy, ruff.) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 501.0 Tm (Cloud & Infrastructure: Python, FastAPI, AWS \(Lambda, S3, SQS, API Gateway, Bedrock\), Terraform,) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 488.0 Tm (Docker, Kafka, C#/.NET 8, Azure, GitHub Actions & OIDC.) Tj ET
+BT /F2 9.5 Tf 0.060 0.480 0.340 rg 1 0 0 1 46 461.0 Tm (EDUCATION & CERTIFICATIONS) Tj ET
+0.820 0.820 0.850 RG 0.7 w 46 456.0 m 566 456.0 l S
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 442.0 Tm (Rochester Institute of Technology - MS, Computer Science) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 474 442.0 Tm (Aug 2023 - May 2026) Tj ET
+BT /F2 10.5 Tf 0.060 0.060 0.080 rg 1 0 0 1 46 428.0 Tm (University of Mumbai - BTech, Information Technology) Tj ET
+BT /F1 9 Tf 0.380 0.380 0.440 rg 1 0 0 1 513 428.0 Tm (2016 - 2020) Tj ET
+BT /F1 9.5 Tf 0.180 0.180 0.220 rg 1 0 0 1 46 414.0 Tm (Certifications: AWS Certified Solutions Architect - Associate | AWS Certified Cloud Practitioner) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000005895 00000 n 
+0000006031 00000 n 
+0000009616 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+9752
+%%EOF

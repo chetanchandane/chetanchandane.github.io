@@ -1,8 +1,11 @@
 export { default as Navigation } from "./Navigation";
 export { default as Footer } from "./Footer";
 export { default as Main } from "./Main";
+export { default as FeaturedProjects } from "./FeaturedProjects";
+export { default as MoreProjects } from "./MoreProjects";
+export { default as VideoPlayerOverlay } from "./VideoPlayerOverlay";
+export { default as ResumeModal } from "./ResumeModal";
 export { default as Expertise } from "./Expertise";
 export { default as Timeline } from "./Timeline";
-export { default as Project } from "./Project";
 export { default as Contact } from "./Contact";
 export { default as ChatWidget } from "./ChatWidget";

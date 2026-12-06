@@ -1,9 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
-import SendIcon from "@mui/icons-material/Send";
-import CloseIcon from "@mui/icons-material/Close";
-import PersonIcon from "@mui/icons-material/Person";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
+import { Send, X, User, Sparkles } from "lucide-react";
 import profilePic from "../assets/images/my-profile-pic.jpeg";
 import "../assets/styles/ChatWidget.scss";
 
@@ -39,9 +36,14 @@ function saveMessages(messages: ChatMessage[]) {
   }
 }
 
-type Props = { open: boolean; setOpen: (v: boolean) => void };
+type Props = {
+  open: boolean;
+  setOpen: (v: boolean) => void;
+  pipActive?: boolean;
+  hideMobileFab?: boolean;
+};
 
-function ChatWidget({ open, setOpen }: Props) {
+function ChatWidget({ open, setOpen, pipActive = false, hideMobileFab = false }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>(() => loadMessages());
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -59,12 +61,11 @@ function ChatWidget({ open, setOpen }: Props) {
 
   useEffect(() => {
     if (open) {
-      const t = setTimeout(() => inputRef.current?.focus(), 220);
+      const t = setTimeout(() => inputRef.current?.focus(), 180);
       return () => clearTimeout(t);
     }
   }, [open]);
 
-  // close on Escape
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -127,15 +128,25 @@ function ChatWidget({ open, setOpen }: Props) {
     sendMessage(input);
   };
 
+  const fabClasses = [
+    "chat-fab",
+    open ? "chat-fab--hidden" : "",
+    pipActive ? "chat-fab--pip-offset" : "",
+    hideMobileFab ? "chat-fab--mobile-hidden" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <>
       <button
-        className={`chat-fab${open ? " chat-fab--hidden" : ""}`}
+        type="button"
+        className={fabClasses}
         onClick={() => setOpen(true)}
-        aria-label="Ask Chetan — open chat"
+        aria-label="Ask my AI twin — open chat"
       >
-        <AutoAwesomeIcon className="chat-fab__spark" />
-        <span>Ask Chetan</span>
+        <Sparkles size={16} className="chat-fab__spark" />
+        <span>Ask my AI twin</span>
       </button>
 
       <div
@@ -149,21 +160,28 @@ function ChatWidget({ open, setOpen }: Props) {
             <img src={profilePic} alt="Chetan" />
             <div>
               <strong>Ask Chetan</strong>
-              <small><span className="chat-widget__dot" /> AI twin · online</small>
+              <small>
+                <span className="chat-widget__dot" /> AI twin · online
+              </small>
             </div>
           </div>
           <div className="chat-widget__actions">
             {messages.length > 0 && !isTyping && (
-              <button className="chat-widget__clear" onClick={() => setMessages([])}>
+              <button
+                type="button"
+                className="chat-widget__clear"
+                onClick={() => setMessages([])}
+              >
                 Clear
               </button>
             )}
             <button
+              type="button"
               className="chat-widget__close"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
             >
-              <CloseIcon />
+              <X size={18} />
             </button>
           </div>
         </header>
@@ -171,10 +189,12 @@ function ChatWidget({ open, setOpen }: Props) {
         <div className="chat-widget__body" ref={listRef}>
           {messages.length === 0 && !isTyping && (
             <div className="chat-msg chat-msg--assistant">
-              <div className="chat-avatar"><img src={profilePic} alt="Chetan" /></div>
+              <div className="chat-avatar">
+                <img src={profilePic} alt="Chetan" />
+              </div>
               <div className="chat-bubble chat-bubble--assistant">
-                Hi! I'm Chetan's AI twin. Ask me about his background, experience, or projects —
-                answers come only from his own knowledge base.
+                Hi! I&apos;m Chetan&apos;s AI twin. Ask me about his background, experience, or
+                projects — answers come only from his own knowledge base.
               </div>
             </div>
           )}
@@ -182,24 +202,32 @@ function ChatWidget({ open, setOpen }: Props) {
           {messages.map((msg, i) => (
             <div key={i} className={`chat-msg chat-msg--${msg.role}`}>
               {msg.role === "assistant" && (
-                <div className="chat-avatar"><img src={profilePic} alt="Chetan" /></div>
+                <div className="chat-avatar">
+                  <img src={profilePic} alt="Chetan" />
+                </div>
               )}
               <div className={`chat-bubble chat-bubble--${msg.role}`}>
                 {msg.role === "assistant" ? (
-                  <div className="markdown-body"><ReactMarkdown>{msg.content}</ReactMarkdown></div>
+                  <div className="markdown-body">
+                    <ReactMarkdown>{msg.content}</ReactMarkdown>
+                  </div>
                 ) : (
                   msg.content
                 )}
               </div>
               {msg.role === "user" && (
-                <div className="chat-avatar chat-avatar--user"><PersonIcon /></div>
+                <div className="chat-avatar chat-avatar--user">
+                  <User size={15} />
+                </div>
               )}
             </div>
           ))}
 
           {isTyping && (
             <div className="chat-msg chat-msg--assistant">
-              <div className="chat-avatar"><img src={profilePic} alt="Chetan" /></div>
+              <div className="chat-avatar">
+                <img src={profilePic} alt="Chetan" />
+              </div>
               <div className="chat-bubble chat-bubble--assistant chat-bubble--typing">
                 <span className="typing-dot" />
                 <span className="typing-dot" />
@@ -212,7 +240,12 @@ function ChatWidget({ open, setOpen }: Props) {
         {messages.length === 0 && (
           <div className="chat-widget__quick">
             {QUICK_QUESTIONS.map((q, i) => (
-              <button key={i} type="button" onClick={() => sendMessage(q)} disabled={isTyping}>
+              <button
+                key={i}
+                type="button"
+                onClick={() => sendMessage(q)}
+                disabled={isTyping}
+              >
                 {q}
               </button>
             ))}
@@ -229,8 +262,12 @@ function ChatWidget({ open, setOpen }: Props) {
             disabled={isTyping}
             aria-label="Message"
           />
-          <button type="submit" disabled={isTyping || !input.trim()} aria-label="Send">
-            <SendIcon />
+          <button
+            type="submit"
+            disabled={isTyping || !input.trim()}
+            aria-label="Send"
+          >
+            <Send size={16} />
           </button>
         </form>
       </div>

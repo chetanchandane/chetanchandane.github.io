@@ -1,153 +1,175 @@
-import React, { useEffect, useState } from "react";
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import CssBaseline from '@mui/material/CssBaseline';
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import ListIcon from '@mui/icons-material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import MenuIcon from '@mui/icons-material/Menu';
-import Toolbar from '@mui/material/Toolbar';
-import '../assets/styles/Navigation.scss';
+import React, { useEffect } from "react";
+import { Menu, X, ArrowUpRight, Sparkles, FileText } from "lucide-react";
+import { AppPath } from "../hooks/useRoute";
+import "../assets/styles/Navigation.scss";
 
-const drawerWidth = 240;
-const navItems = [
-  ['Expertise', 'expertise'],
-  ['History', 'history'],
-  ['Projects', 'projects'],
-  ['Contact', 'contact'],
+interface NavigationProps {
+  currentPath: AppPath;
+  onNavigate: (path: AppPath, hashId?: string) => void;
+  onAskChetan: () => void;
+  onOpenResume: () => void;
+  mobileMenuOpen: boolean;
+  setMobileMenuOpen: (open: boolean) => void;
+}
+
+const SECTION_LINKS = [
+  { label: "Projects", id: "projects" },
+  { label: "Skills", id: "skills" },
+  { label: "Experience", id: "experience" },
 ];
-const RESUME_URL = "https://drive.google.com/file/d/1TKDmjTvnT6v5Tk6BVFpwcqPruIkYPq0i/view?usp=sharing";
-const GMAIL_TO = "chetan.chandane2026@gmail.com";
-const GMAIL_SUBJECT = "Introduction — Let's connect";
-const GMAIL_BODY = "Hi Chetan,\n\nI came across your portfolio and would like to connect.";
-const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(GMAIL_TO)}&subject=${encodeURIComponent(GMAIL_SUBJECT)}&body=${encodeURIComponent(GMAIL_BODY)}`;
 
-function Navigation({ onAskChetan }: { onAskChetan: () => void }) {
-
-  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
-  const [scrolled, setScrolled] = useState<boolean>(false);
-
-  const handleDrawerToggle = () => {
-    setMobileOpen((prevState) => !prevState);
-  };
-
+function Navigation({
+  currentPath,
+  onNavigate,
+  onAskChetan,
+  onOpenResume,
+  mobileMenuOpen,
+  setMobileMenuOpen,
+}: NavigationProps) {
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
 
-  const scrollToSection = (section: string) => {
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setMobileOpen(false);
+  const handleSectionClick = (sectionId: string) => {
+    setMobileMenuOpen(false);
+    onNavigate("/", sectionId);
   };
 
-  const drawer = (
-    <Box className="navigation-bar-responsive" onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <p className="mobile-menu-top"><ListIcon/>Menu</p>
-      <Divider />
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item[0]} disablePadding>
-            <ListItemButton sx={{ textAlign: 'center' }} onClick={() => scrollToSection(item[1])}>
-              <ListItemText primary={item[0]} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-        <ListItem disablePadding>
-          <ListItemButton sx={{ textAlign: 'center' }} onClick={() => { setMobileOpen(false); onAskChetan(); }}>
-            <ListItemText primary="Ask Chetan" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton
-            component="a"
-            href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
-            sx={{ textAlign: 'center' }}
-          >
-            <ListItemText primary="Resume" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton
-            component="a"
-            href={GMAIL_COMPOSE_URL}
-            target="_blank"
-            rel="noreferrer"
-            sx={{ textAlign: 'center' }}
-          >
-            <ListItemText primary="Email" />
-          </ListItemButton>
-        </ListItem>
-      </List>
-    </Box>
-  );
+  const handleMoreProjectsClick = () => {
+    setMobileMenuOpen(false);
+    onNavigate("/projects");
+  };
+
+  const handleResumeClick = () => {
+    setMobileMenuOpen(false);
+    onOpenResume();
+  };
 
   return (
-    <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
-      <AppBar component="nav" id="navigation" className={`aurum-nav${scrolled ? ' scrolled' : ''}`} elevation={0}>
-        <Toolbar className='navigation-bar'>
-          <a className="nav-brand" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-            Chetan<span>.</span>
-          </a>
-
-          <IconButton
-            className="nav-burger"
-            color="inherit"
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ display: { sm: 'none' } }}
-          >
-            <MenuIcon />
-          </IconButton>
-
-          <Box className="nav-links" sx={{ display: { xs: 'none', sm: 'flex' } }}>
-            {navItems.map((item) => (
-              <Button key={item[0]} className="nav-link" onClick={() => scrollToSection(item[1])}>
-                {item[0]}
-              </Button>
-            ))}
-            <Button className="nav-link" href={RESUME_URL} target="_blank" rel="noreferrer">
-              Resume
-            </Button>
-            <Button className="nav-ask" onClick={onAskChetan}>
-              ✦ Ask Chetan
-            </Button>
-          </Box>
-        </Toolbar>
-      </AppBar>
-      <nav>
-        <Drawer
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{ keepMounted: true }}
-          sx={{
-            display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth, backgroundColor: '#14181e' },
+    <header className="site-nav">
+      <div className="site-nav__inner">
+        <a
+          href="/"
+          className="site-nav__brand"
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileMenuOpen(false);
+            onNavigate("/");
           }}
         >
-          {drawer}
-        </Drawer>
-      </nav>
-    </Box>
+          Chetan<span className="site-nav__dot">.</span>
+        </a>
+
+        {/* Desktop navigation */}
+        <nav className="site-nav__desktop" aria-label="Primary">
+          {SECTION_LINKS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="site-nav__link"
+              onClick={() => handleSectionClick(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+
+          <a
+            href="/projects"
+            className={`site-nav__more${currentPath === "/projects" ? " is-active" : ""}`}
+            onClick={(e) => {
+              e.preventDefault();
+              handleMoreProjectsClick();
+            }}
+          >
+            More Projects
+            <ArrowUpRight size={14} />
+          </a>
+
+          <button
+            type="button"
+            className="site-nav__link site-nav__resume"
+            onClick={handleResumeClick}
+          >
+            <FileText size={14} />
+            Resume
+          </button>
+
+          <button
+            type="button"
+            className="site-nav__ask"
+            onClick={onAskChetan}
+          >
+            <Sparkles size={14} />
+            Ask AI
+          </button>
+        </nav>
+
+        {/* Mobile controls — strictly NO Ask My Twin CTA here to avoid duplicate mobile CTAs */}
+        <div className="site-nav__mobile-actions">
+          <a
+            href="/projects"
+            className={`site-nav__more site-nav__more--compact${
+              currentPath === "/projects" ? " is-active" : ""
+            }`}
+            onClick={(e) => {
+              e.preventDefault();
+              handleMoreProjectsClick();
+            }}
+          >
+            More Projects
+          </a>
+          <button
+            type="button"
+            className="site-nav__burger"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile slide-down menu — intentionally excludes Ask My Twin CTA */}
+      {mobileMenuOpen && (
+        <div className="site-nav__drawer" role="dialog" aria-label="Mobile menu">
+          <div className="site-nav__drawer-list">
+            {SECTION_LINKS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="site-nav__drawer-item"
+                onClick={() => handleSectionClick(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="site-nav__drawer-item"
+              onClick={handleMoreProjectsClick}
+            >
+              More Projects
+              <ArrowUpRight size={15} />
+            </button>
+            <button
+              type="button"
+              className="site-nav__drawer-item"
+              onClick={handleResumeClick}
+            >
+              Resume
+              <FileText size={15} />
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
 
