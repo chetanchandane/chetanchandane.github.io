@@ -55,14 +55,15 @@ export interface ArchiveProject {
 
 export const INTRO_VIDEO: VideoWalkthrough = {
   id: "hero-intro",
-  title: "90-Second Intro — Production AI Agents, RAG & Evals",
-  duration: "01:30",
+  title: "AI Engineer Focused on Reliable Trusted Agents",
+  duration: "02:00",
   metricDescription:
-    "How I ship multi-tenant RAG systems, deterministic agent regression gates, and clinical-grade guardrails.",
+    "3 yrs enterprise & HIPAA healthcare engineering, RAG Data Plane (0 leaks / 1,140 CI reqs) & Agent Gate (80% → 94%).",
   platform: "loom",
-  // TODO: Replace with Loom URL (e.g. https://www.loom.com/share/your-video-id)
-  url: "https://www.loom.com/embed/placeholder-intro-video",
-  isPlaceholder: true,
+  url: "https://www.loom.com/share/07eb19751a1d4db990cb6afdfbf014a0",
+  thumbnailUrl:
+    "https://cdn.loom.com/sessions/thumbnails/07eb19751a1d4db990cb6afdfbf014a0-6d9b6ca46e1eeacd.gif",
+  isPlaceholder: false,
 };
 
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
@@ -93,37 +94,15 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     thumbnail: rag_data_plane,
     videos: [
       {
-        id: "rag-dp-isolation",
-        title: "Postgres RLS & 6-Persona Leak Matrix",
-        duration: "02:14",
+        id: "rag-dp-walkthrough",
+        title:
+          "Production RAG on AWS for Under $30/Month: Isolation, Crash Recovery & Verified Citations",
+        duration: "03:07",
         metricDescription:
-          "Eliminated cross-tenant exposure across 1,140 CI eval requests (0 leaks) with DB-enforced RLS.",
-        platform: "loom",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.loom.com/embed/placeholder-rag-isolation",
-        isPlaceholder: true,
-      },
-      {
-        id: "rag-dp-injection",
-        title: "Prompt-Injection Defense & PDF Sanitization",
-        duration: "02:48",
-        metricDescription:
-          "Cut attack success rate from 6.6% to 0.8% (McNemar p=0.0455) with 0.00% FP on an FDA corpus.",
+          "0 cross-tenant leaks across 1,140 CI requests, 98.0% citation validity (30/30 refused), and prompt-injection ASR cut 6.6% → 0.8%.",
         platform: "youtube",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.youtube.com/watch?v=PLACEHOLDER_RAG_2",
-        isPlaceholder: true,
-      },
-      {
-        id: "rag-dp-citations",
-        title: "Hybrid Retrieval, Abstention & Citation Verifier",
-        duration: "01:56",
-        metricDescription:
-          "Refused 30/30 unanswerable queries and achieved 98.0% quote-checked citation validity.",
-        platform: "loom",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.loom.com/embed/placeholder-rag-citations",
-        isPlaceholder: true,
+        url: "https://youtu.be/blWMjSM_nFI",
+        isPlaceholder: false,
       },
     ],
   },
@@ -152,81 +131,20 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     thumbnail: agent_gate,
     videos: [
       {
-        id: "agent-gate-loop",
-        title: "R1–R4 Deterministic Acceptance Pipeline",
-        duration: "02:32",
+        id: "agent-gate-walkthrough",
+        title: "Agent Gate: A Deterministic Regression Gate for LLM Agents",
+        duration: "03:13",
         metricDescription:
-          "Lifted dev pass rate from 80% to 94% and safeguard compliance from 83% to 100%.",
-        platform: "loom",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.loom.com/embed/placeholder-gate-loop",
-        isPlaceholder: true,
-      },
-      {
-        id: "agent-gate-adversarial",
-        title: "Blocking Adversarial Policy PRs in CI",
-        duration: "01:47",
-        metricDescription:
-          "Rejected 6 candidate edits (including 3 adversarial policies) automatically in GitHub Actions.",
+          "Lifted dev pass rate 80% → 94% and safeguards 83% → 100%, automatically blocking 6 bad & adversarial policy PRs in GitHub Actions.",
         platform: "youtube",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.youtube.com/watch?v=PLACEHOLDER_GATE_2",
-        isPlaceholder: true,
-      },
-    ],
-  },
-  {
-    id: "agent-sidecar",
-    index: "03",
-    name: "Agent Sidecar",
-    tagline: "Runtime observability, tool-call guardrails & cost proxy",
-    // TODO: Replace with real Agent Sidecar copy, repo URL, and verified metrics
-    description:
-      "Out-of-process sidecar proxy enforcing tool-call schema validation, per-session spend circuit breakers, and span-level OpenTelemetry instrumentation without touching agent code.",
-    // TODO: Replace with real Agent Sidecar repo URL
-    repoUrl: "https://github.com/chetanchandane",
-    kpis: [
-      { value: "<12ms", label: "p95 proxy overhead" },
-      { value: "100%", label: "Tool-schema & spend enforcement" },
-      { value: "0-code", label: "OpenTelemetry span capture" },
-    ],
-    tech: [
-      "Python",
-      "FastAPI",
-      "MCP",
-      "OpenTelemetry",
-      "Pydantic",
-      "Redis",
-      "Docker",
-    ],
-    videos: [
-      {
-        id: "sidecar-guardrails",
-        title: "Intercepting Unsafe Tool Calls in <12ms",
-        duration: "02:05",
-        metricDescription:
-          "Blocked malformed & unauthorized tool invocations at runtime with <12ms p95 sidecar overhead.",
-        platform: "loom",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.loom.com/embed/placeholder-sidecar-1",
-        isPlaceholder: true,
-      },
-      {
-        id: "sidecar-otel",
-        title: "Spend Circuit Breakers & OTel Trace Replay",
-        duration: "01:52",
-        metricDescription:
-          "Prevented runaway agent loops via deterministic per-run token caps and span-level tracing.",
-        platform: "youtube",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.youtube.com/watch?v=PLACEHOLDER_SIDECAR_2",
-        isPlaceholder: true,
+        url: "https://youtu.be/VXt3k7bdNls",
+        isPlaceholder: false,
       },
     ],
   },
   {
     id: "triage-ai",
-    index: "04",
+    index: "03",
     name: "Triage AI",
     tagline: "Cyclic LangGraph clinical message triage with HITL safety",
     description:
@@ -271,6 +189,32 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
         isPlaceholder: true,
       },
     ],
+  },
+  {
+    id: "agent-sidecar",
+    index: "04",
+    name: "Agent Sidecar",
+    tagline: "Runtime observability, tool-call guardrails & cost proxy",
+    // TODO: Replace with real Agent Sidecar copy, repo URL, and verified metrics
+    description:
+      "Out-of-process sidecar proxy enforcing tool-call schema validation, per-session spend circuit breakers, and span-level OpenTelemetry instrumentation without touching agent code.",
+    // TODO: Replace with real Agent Sidecar repo URL
+    repoUrl: "https://github.com/chetanchandane",
+    kpis: [
+      { value: "<12ms", label: "p95 proxy overhead" },
+      { value: "100%", label: "Tool-schema & spend enforcement" },
+      { value: "0-code", label: "OpenTelemetry span capture" },
+    ],
+    tech: [
+      "Python",
+      "FastAPI",
+      "MCP",
+      "OpenTelemetry",
+      "Pydantic",
+      "Redis",
+      "Docker",
+    ],
+    videos: [],
   },
 ];
 

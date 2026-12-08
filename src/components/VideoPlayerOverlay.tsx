@@ -101,13 +101,16 @@ function VideoPlayerOverlay({ activeVideo, onClose, onToggleMode }: VideoPlayerO
     }
   }, [activeVideo?.mode]);
 
-  // Mount YouTube IFrame API player for real YouTube URLs
-  useEffect(() => {
-    if (!activeVideo) return;
-    const { video } = activeVideo;
-    if (video.platform !== "youtube" || video.isPlaceholder) return;
+  // Mount YouTube IFrame API player for real YouTube URLs (preserve instance across PiP <-> Theater)
+  const videoId = activeVideo?.video.id;
+  const videoUrl = activeVideo?.video.url;
+  const videoPlatform = activeVideo?.video.platform;
+  const videoIsPlaceholder = activeVideo?.video.isPlaceholder;
 
-    const ytId = getYouTubeId(video.url);
+  useEffect(() => {
+    if (!videoId || !videoUrl || videoPlatform !== "youtube" || videoIsPlaceholder) return;
+
+    const ytId = getYouTubeId(videoUrl);
     if (!ytId || !ytContainerRef.current) return;
 
     let cancelled = false;
@@ -141,7 +144,7 @@ function VideoPlayerOverlay({ activeVideo, onClose, onToggleMode }: VideoPlayerO
         ytPlayerRef.current = null;
       }
     };
-  }, [activeVideo]);
+  }, [videoId, videoUrl, videoPlatform, videoIsPlaceholder]);
 
   const handleSpeedChange = (nextSpeed: number) => {
     setSpeed(nextSpeed);

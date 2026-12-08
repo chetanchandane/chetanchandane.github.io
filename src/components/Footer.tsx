@@ -1,5 +1,7 @@
 import React from "react";
 import { Github, Linkedin, BookOpen, Mail } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { PROFILE } from "../data/portfolio";
 import LinkedInBadge from "./LinkedInBadge";
 import "../assets/styles/Footer.scss";
@@ -22,6 +24,9 @@ function Footer() {
               <Linkedin size={17} />
             </a>
           </LinkedInBadge>
+          <a href={PROFILE.x} target="_blank" rel="noreferrer" aria-label="X (@ChetanCh1080)">
+            <FontAwesomeIcon icon={faXTwitter} />
+          </a>
           <a href={PROFILE.medium} target="_blank" rel="noreferrer" aria-label="Medium">
             <BookOpen size={17} />
           </a>

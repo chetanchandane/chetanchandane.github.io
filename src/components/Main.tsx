@@ -9,6 +9,8 @@ import {
   Mail,
   BookOpen,
 } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import profilePic from "../assets/images/my-profile-pic.jpeg";
 import { PROFILE } from "../data/portfolio";
 import { INTRO_VIDEO, VideoWalkthrough } from "../data/projects";
@@ -75,6 +77,17 @@ function Main({ onAskChetan, onOpenResume, onSelectVideo, askButtonRef }: MainPr
               <Sparkles size={16} />
               Ask my AI twin
             </button>
+
+            <a
+              href={PROFILE.x}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--glass"
+              aria-label="Follow @ChetanCh1080 on X"
+            >
+              <FontAwesomeIcon icon={faXTwitter} />
+              <span>@ChetanCh1080</span>
+            </a>
           </div>
 
           <div className="hero__socials" aria-label="Profile links">
@@ -85,6 +98,10 @@ function Main({ onAskChetan, onOpenResume, onSelectVideo, askButtonRef }: MainPr
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <Linkedin size={18} />
               <span>LinkedIn</span>
+            </a>
+            <a href={PROFILE.x} target="_blank" rel="noreferrer" aria-label="X (@ChetanCh1080)">
+              <FontAwesomeIcon icon={faXTwitter} />
+              <span>@ChetanCh1080</span>
             </a>
             <a href={PROFILE.medium} target="_blank" rel="noreferrer" aria-label="Medium">
               <BookOpen size={18} />
@@ -115,6 +132,16 @@ function Main({ onAskChetan, onOpenResume, onSelectVideo, askButtonRef }: MainPr
                   onClick={handleFacadePlay}
                   aria-label={`Play ${INTRO_VIDEO.title}`}
                 >
+                  {INTRO_VIDEO.thumbnailUrl && (
+                    <>
+                      <img
+                        src={INTRO_VIDEO.thumbnailUrl}
+                        alt={INTRO_VIDEO.title}
+                        className="hero-video-facade__thumb"
+                      />
+                      <span className="hero-video-facade__scrim" aria-hidden="true" />
+                    </>
+                  )}
                   <div className="hero-video-facade__bg">
                     <img
                       src={profilePic}

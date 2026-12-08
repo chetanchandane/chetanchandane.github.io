@@ -44,8 +44,17 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
 
         <div className="flagship-list">
           {FLAGSHIP_PROJECTS.map((project) => {
-            const isExpanded = expandedId === project.id;
+            const hasVideos = project.videos.length > 0;
+            const videoCount = project.videos.length;
+            const isExpanded = hasVideos && expandedId === project.id;
             const panelId = `video-drawer-${project.id}`;
+            const walkthroughLabel = isExpanded
+              ? videoCount === 1
+                ? "Hide Walkthrough"
+                : `Hide Walkthroughs (${videoCount})`
+              : videoCount === 1
+                ? "Watch Walkthrough"
+                : `Watch Walkthroughs (${videoCount})`;
 
             return (
               <article
@@ -74,24 +83,22 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                         <ExternalLink size={13} />
                       </a>
 
-                      <button
-                        type="button"
-                        className={`flagship-card__walkthrough-cta${isExpanded ? " is-open" : ""}`}
-                        aria-expanded={isExpanded}
-                        aria-controls={panelId}
-                        onClick={() => toggleProject(project.id)}
-                      >
-                        <Play size={13} fill="currentColor" />
-                        <span>
-                          {isExpanded
-                            ? `Hide Walkthroughs (${project.videos.length})`
-                            : `Watch Walkthroughs (${project.videos.length})`}
-                        </span>
-                        <ChevronDown
-                          size={15}
-                          className={`flagship-card__chevron${isExpanded ? " rotated" : ""}`}
-                        />
-                      </button>
+                      {hasVideos && (
+                        <button
+                          type="button"
+                          className={`flagship-card__walkthrough-cta${isExpanded ? " is-open" : ""}`}
+                          aria-expanded={isExpanded}
+                          aria-controls={panelId}
+                          onClick={() => toggleProject(project.id)}
+                        >
+                          <Play size={13} fill="currentColor" />
+                          <span>{walkthroughLabel}</span>
+                          <ChevronDown
+                            size={15}
+                            className={`flagship-card__chevron${isExpanded ? " rotated" : ""}`}
+                          />
+                        </button>
+                      )}
                     </div>
                   </div>
 
@@ -117,52 +124,62 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                 </div>
 
                 {/* Expandable Multi-Video Walkthrough Drawer */}
-                <div
-                  id={panelId}
-                  className={`video-drawer${isExpanded ? " is-open" : ""}`}
-                  aria-hidden={!isExpanded}
-                >
-                  <div className="video-drawer__inner">
-                    <div className="video-drawer__label">
-                      <span>Walkthrough Videos — tap any video to watch in floating PiP</span>
-                    </div>
-                    <div className="video-drawer__grid">
-                      {project.videos.map((video) => {
-                        const thumb = getThumbnailSrc(video, project.thumbnail);
-                        return (
-                          <button
-                            key={video.id}
-                            type="button"
-                            className="video-card"
-                            onClick={() => onSelectVideo(video, project.name, "pip")}
-                          >
-                            <div className="video-card__thumb">
-                              {thumb ? (
-                                <img src={thumb} alt={video.title} loading="lazy" />
-                              ) : (
-                                <div className="video-card__placeholder-bg">
-                                  <span>{project.index}</span>
-                                </div>
-                              )}
-                              <span className="video-card__platform">
-                                {video.platform === "loom" ? "Loom" : "YouTube"}
-                              </span>
-                              <span className="video-card__duration">{video.duration}</span>
-                              <span className="video-card__play" aria-hidden="true">
-                                <Play size={16} fill="currentColor" />
-                              </span>
-                            </div>
+                {hasVideos && (
+                  <div
+                    id={panelId}
+                    className={`video-drawer${isExpanded ? " is-open" : ""}`}
+                    aria-hidden={!isExpanded}
+                  >
+                    <div className="video-drawer__inner">
+                      <div className="video-drawer__label">
+                        <span>
+                          {videoCount === 1
+                            ? "Walkthrough Video — tap to watch in floating PiP"
+                            : "Walkthrough Videos — tap any video to watch in floating PiP"}
+                        </span>
+                      </div>
+                      <div
+                        className={`video-drawer__grid${
+                          videoCount === 1 ? " video-drawer__grid--single" : ""
+                        }`}
+                      >
+                        {project.videos.map((video) => {
+                          const thumb = getThumbnailSrc(video, project.thumbnail);
+                          return (
+                            <button
+                              key={video.id}
+                              type="button"
+                              className="video-card"
+                              onClick={() => onSelectVideo(video, project.name, "pip")}
+                            >
+                              <div className="video-card__thumb">
+                                {thumb ? (
+                                  <img src={thumb} alt={video.title} loading="lazy" />
+                                ) : (
+                                  <div className="video-card__placeholder-bg">
+                                    <span>{project.index}</span>
+                                  </div>
+                                )}
+                                <span className="video-card__platform">
+                                  {video.platform === "loom" ? "Loom" : "YouTube"}
+                                </span>
+                                <span className="video-card__duration">{video.duration}</span>
+                                <span className="video-card__play" aria-hidden="true">
+                                  <Play size={16} fill="currentColor" />
+                                </span>
+                              </div>
 
-                            <div className="video-card__body">
-                              <h4>{video.title}</h4>
-                              <p>{video.metricDescription}</p>
-                            </div>
-                          </button>
-                        );
-                      })}
+                              <div className="video-card__body">
+                                <h4>{video.title}</h4>
+                                <p>{video.metricDescription}</p>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </article>
             );
           })}

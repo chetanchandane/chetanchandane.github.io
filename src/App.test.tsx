@@ -13,14 +13,20 @@ beforeEach(() => {
   window.scrollTo = jest.fn();
 });
 
-test("renders landing page with 4 flagship projects and hides archive projects", () => {
+test("renders landing page with 4 flagship projects in order and hides archive projects", () => {
   render(<App />);
 
   expect(screen.getByRole("heading", { name: /Chetan Chandane/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "RAG Data Plane" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Agent Gate" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Agent Sidecar" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Triage AI" })).toBeInTheDocument();
+  const headings = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+  expect(headings.slice(0, 4)).toEqual([
+    "RAG Data Plane",
+    "Agent Gate",
+    "Triage AI",
+    "Agent Sidecar",
+  ]);
+
+  // Agent Sidecar has no walkthrough CTA; only RAG Data Plane (expanded), Agent Gate, and Triage AI have one
+  expect(screen.getAllByRole("button", { name: /Walkthrough/i })).toHaveLength(3);
 
   // Archive projects should not appear on the landing page
   expect(screen.queryByText(/BhartiX/i)).not.toBeInTheDocument();
@@ -30,12 +36,12 @@ test("renders landing page with 4 flagship projects and hides archive projects",
 test("expands project walkthrough drawer and opens PiP / Theater player with speed controls", () => {
   render(<App />);
 
-  // Expand Agent Gate walkthroughs via its Watch Walkthroughs CTA
-  const walkthroughButtons = screen.getAllByRole("button", { name: /Watch Walkthroughs/i });
-  fireEvent.click(walkthroughButtons[0]);
+  // Expand Agent Gate walkthrough via its Watch Walkthrough CTA
+  const watchButtons = screen.getAllByRole("button", { name: /Watch Walkthrough/i });
+  fireEvent.click(watchButtons[0]);
 
   const videoCard = screen.getByRole("button", {
-    name: /R1–R4 Deterministic Acceptance Pipeline/i,
+    name: /Agent Gate: A Deterministic Regression Gate for LLM Agents/i,
   });
   fireEvent.click(videoCard);
 
