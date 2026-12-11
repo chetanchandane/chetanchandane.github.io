@@ -1,6 +1,7 @@
 export { default as Navigation } from "./Navigation";
 export { default as Footer } from "./Footer";
 export { default as Main } from "./Main";
+export { default as ProofStrip } from "./ProofStrip";
 export { default as FeaturedProjects } from "./FeaturedProjects";
 export { default as MoreProjects } from "./MoreProjects";
 export { default as VideoPlayerOverlay } from "./VideoPlayerOverlay";

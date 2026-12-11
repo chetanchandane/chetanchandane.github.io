@@ -58,14 +58,23 @@ function Main({ onAskChetan, onOpenResume, onSelectVideo, askButtonRef }: MainPr
           <p className="hero__headline">{PROFILE.headline}</p>
           <p className="hero__lede">{PROFILE.lede}</p>
 
+          {PROFILE.availability && (
+            <p className="hero__availability">
+              <span className="hero__availability-dot" aria-hidden="true" />
+              {PROFILE.availability}
+            </p>
+          )}
+
           <div className="hero__cta">
             <button
               type="button"
               className="btn btn--primary"
-              onClick={onOpenResume}
+              onClick={() => {
+                window.location.href = `mailto:${PROFILE.email}?subject=Let%27s%20talk`;
+              }}
             >
-              <FileText size={16} />
-              View Resume
+              <Mail size={16} />
+              Email me
             </button>
 
             <button
@@ -78,16 +87,14 @@ function Main({ onAskChetan, onOpenResume, onSelectVideo, askButtonRef }: MainPr
               Ask my AI twin
             </button>
 
-            <a
-              href={PROFILE.x}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
               className="btn btn--glass"
-              aria-label="Follow @ChetanCh1080 on X"
+              onClick={onOpenResume}
             >
-              <FontAwesomeIcon icon={faXTwitter} />
-              <span>@ChetanCh1080</span>
-            </a>
+              <FileText size={16} />
+              Resume
+            </button>
           </div>
 
           <div className="hero__socials" aria-label="Profile links">

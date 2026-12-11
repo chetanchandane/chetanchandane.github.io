@@ -28,7 +28,7 @@ const person = {
   openTo: 'Entry-level Software Engineer and AI Engineer roles. Open to relocation.',
   email: 'chetanchandane.ai@gmail.com',
   resumeUrl:
-    'https://drive.google.com/file/d/1TKDmjTvnT6v5Tk6BVFpwcqPruIkYPq0i/view?usp=sharing',
+    `${SITE_URL}/resume.pdf`,
   image: `${SITE_URL}/og-image.jpg`,
   education: [
     {
@@ -131,11 +131,11 @@ const projects = [
     tech: ['Python', 'LangGraph', 'Claude', 'OpenTelemetry', 'pytest', 'GitHub Actions'],
   },
   {
-    name: 'Agent Sidecar: Runtime Guardrails & Cost Proxy',
-    url: 'https://github.com/chetanchandane',
+    name: 'Agent Sidecar: macOS Overlay for Coding Agents',
+    url: 'https://github.com/chetanchandane/agent-sidecar',
     description:
-      'Lightweight out-of-process sidecar proxy for production LLM agent tool calls enforcing schema validation, per-session spend circuit breakers, and zero-overhead OpenTelemetry span capture.',
-    tech: ['Python', 'FastAPI', 'MCP', 'OpenTelemetry', 'Pydantic', 'Redis', 'Docker'],
+      'A native macOS floating overlay that tracks coding agents (Claude Code) in real time, so you never miss a finished task or leave an agent waiting for approval. Status at a glance (working, needs attention, done), inline tool-permission approvals, live task progress, subagent rows, and click-to-focus. Powered entirely by local CLI hooks and a loopback listener with zero extra API calls.',
+    tech: ['Swift', 'macOS', 'Claude Code', 'Python', 'CLI Hooks'],
   },
   {
     name: 'TriageAI: Agentic Clinical Triage',

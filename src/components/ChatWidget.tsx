@@ -13,7 +13,7 @@ const QUICK_QUESTIONS = [
 ];
 
 const BACKEND_ERROR_MESSAGE =
-  "Hey, interesting question! Looks like something went wrong — an error has occurred on the backend. My human self has been notified of this. Please email me at chetan.chandane2026@gmail.com if you'd like to discuss further.";
+  "My bad, something went wrong on my end. Give it another try in a moment, or email me directly at chetanchandane.ai@gmail.com and I will reply fast.";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 

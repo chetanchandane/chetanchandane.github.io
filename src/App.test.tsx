@@ -64,7 +64,7 @@ test("expands project walkthrough drawer and opens PiP / Theater player with spe
 test("opens Resume Preview Modal with Download PDF and Close controls", () => {
   render(<App />);
 
-  const viewResumeBtn = screen.getByRole("button", { name: /View Resume/i });
+  const viewResumeBtn = screen.getAllByRole("button", { name: /^Resume$/i })[0];
   fireEvent.click(viewResumeBtn);
 
   const modal = screen.getByRole("dialog", { name: /Resume Preview/i });

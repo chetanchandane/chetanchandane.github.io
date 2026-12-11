@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Navigation,
   Main,
+  ProofStrip,
   FeaturedProjects,
   MoreProjects,
   VideoPlayerOverlay,
@@ -90,6 +91,7 @@ function App() {
               onSelectVideo={handleSelectVideo}
               askButtonRef={heroAskRef}
             />
+            <ProofStrip />
             <FeaturedProjects
               onSelectVideo={handleSelectVideo}
               onNavigate={navigate}

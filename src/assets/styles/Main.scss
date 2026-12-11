@@ -69,6 +69,31 @@
   margin-bottom: 26px;
 }
 
+.hero__availability {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 520px;
+  margin-bottom: 22px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--status-green-bg);
+  border: 1px solid var(--status-green-border);
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.4;
+
+  .hero__availability-dot {
+    flex-shrink: 0;
+    margin-top: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-green);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+  }
+}
+
 .hero__cta {
   display: flex;
   flex-wrap: wrap;

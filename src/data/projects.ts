@@ -2,7 +2,7 @@ import triage_ai from "../assets/images/triage_ai.png";
 import agent_gate from "../assets/images/agent_gate.png";
 import rag_data_plane from "../assets/images/rag_data_plane.png";
 
-export type VideoPlatform = "loom" | "youtube";
+export type VideoPlatform = "loom" | "youtube" | "file";
 
 export interface VideoWalkthrough {
   id: string;
@@ -13,6 +13,8 @@ export interface VideoWalkthrough {
   /** Loom share/embed URL or YouTube watch/youtu.be/embed URL */
   url: string;
   thumbnailUrl?: string;
+  /** Poster image shown before playback for locally hosted `file` videos */
+  posterUrl?: string;
   /** Set to false once you replace the placeholder URL with your real Loom/YouTube URL */
   isPlaceholder?: boolean;
 }
@@ -167,26 +169,15 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     thumbnail: triage_ai,
     videos: [
       {
-        id: "triage-safety-gate",
-        title: "Cyclic LangGraph & Zero-Miss Safety Gate",
-        duration: "02:26",
+        id: "triage-walkthrough",
+        title: "Cyclic LangGraph Triage: Safety Gate, MCP Tools & HITL Interrupts",
+        duration: "03:21",
         metricDescription:
-          "Achieved 100% safety recall and cut false positives by 84% across 189 labeled messages.",
-        platform: "loom",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.loom.com/embed/placeholder-triage-1",
-        isPlaceholder: true,
-      },
-      {
-        id: "triage-mcp-hitl",
-        title: "MCP Tool Layer & LangGraph HITL Interrupts",
-        duration: "02:10",
-        metricDescription:
-          "Caught 27/27 adversarial clinical traps and traced 640 runs at 10.18s p50 in LangSmith.",
-        platform: "youtube",
-        // TODO: Replace with Loom/YT URL
-        url: "https://www.youtube.com/watch?v=PLACEHOLDER_TRIAGE_2",
-        isPlaceholder: true,
+          "100% safety recall and 84% fewer false positives across 189 labeled messages; caught 27/27 adversarial clinical traps, traced over 640 LangSmith runs.",
+        platform: "file",
+        url: `${process.env.PUBLIC_URL || ""}/videos/triage-demo.mp4`,
+        posterUrl: `${process.env.PUBLIC_URL || ""}/videos/triage-demo-poster.jpg`,
+        isPlaceholder: false,
       },
     ],
   },
@@ -194,25 +185,21 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: "agent-sidecar",
     index: "04",
     name: "Agent Sidecar",
-    tagline: "Runtime observability, tool-call guardrails & cost proxy",
-    // TODO: Replace with real Agent Sidecar copy, repo URL, and verified metrics
+    tagline: "Native macOS overlay that tracks your coding agents in real time",
     description:
-      "Out-of-process sidecar proxy enforcing tool-call schema validation, per-session spend circuit breakers, and span-level OpenTelemetry instrumentation without touching agent code.",
-    // TODO: Replace with real Agent Sidecar repo URL
-    repoUrl: "https://github.com/chetanchandane",
+      "A native macOS floating overlay that tracks coding agents in real time, so you never miss a finished task or leave an agent waiting for approval. Status at a glance (working, needs attention, done), inline tool-permission approvals, live task progress, and click-to-focus into your editor.",
+    repoUrl: "https://github.com/chetanchandane/agent-sidecar",
     kpis: [
-      { value: "<12ms", label: "p95 proxy overhead" },
-      { value: "100%", label: "Tool-schema & spend enforcement" },
-      { value: "0-code", label: "OpenTelemetry span capture" },
+      { value: "0-code", label: "Zero token overhead" },
+      { value: "Claude Code", label: "Inline approvals" },
+      { value: "macOS", label: "Native, auto-launch" },
     ],
     tech: [
+      "Swift",
+      "macOS",
+      "Claude Code",
       "Python",
-      "FastAPI",
-      "MCP",
-      "OpenTelemetry",
-      "Pydantic",
-      "Redis",
-      "Docker",
+      "CLI Hooks",
     ],
     videos: [],
   },

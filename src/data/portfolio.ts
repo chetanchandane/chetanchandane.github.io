@@ -16,6 +16,10 @@ export const PROFILE = {
   lede:
     "MS CS from RIT. Focused on verifiable LLM systems — tenant-isolated retrieval, deterministic CI policy gates, runtime guardrails, and sub-second cloud inference.",
   email: "chetanchandane.ai@gmail.com",
+  /** One-line availability note shown in the hero and contact section */
+  availability: "Open to AI Engineer & Software Engineer roles now — available immediately, open to relocation.",
+  /** Optional scheduling link (Cal.com / Calendly). Leave empty to hide the booking CTA. */
+  bookingUrl: "",
   github: "https://github.com/chetanchandane",
   linkedin: "https://www.linkedin.com/in/chetanchandane/",
   medium: "https://medium.com/@chetanchandane013",

@@ -76,6 +76,7 @@ function loadYouTubeIframeApi(): Promise<void> {
 function VideoPlayerOverlay({ activeVideo, onClose, onToggleMode }: VideoPlayerOverlayProps) {
   const [speed, setSpeed] = useState<number>(1.25);
   const ytContainerRef = useRef<HTMLDivElement>(null);
+  const videoElRef = useRef<HTMLVideoElement>(null);
   const ytPlayerRef = useRef<YTPlayerInstance | null>(null);
   const speedRef = useRef<number>(speed);
   speedRef.current = speed;
@@ -155,6 +156,13 @@ function VideoPlayerOverlay({ activeVideo, onClose, onToggleMode }: VideoPlayerO
         // ignore if player is not yet ready
       }
     }
+    if (videoElRef.current) {
+      try {
+        videoElRef.current.playbackRate = nextSpeed;
+      } catch {
+        // ignore if the element is not ready
+      }
+    }
   };
 
   if (!activeVideo) return null;
@@ -227,6 +235,16 @@ function VideoPlayerOverlay({ activeVideo, onClose, onToggleMode }: VideoPlayerO
             </div>
           ) : video.platform === "youtube" ? (
             <div ref={ytContainerRef} className="video-overlay__yt-target" />
+          ) : video.platform === "file" ? (
+            <video
+              ref={videoElRef}
+              src={video.url}
+              poster={video.posterUrl}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+            />
           ) : (
             <iframe
               src={getLoomEmbedUrl(video.url, speed)}

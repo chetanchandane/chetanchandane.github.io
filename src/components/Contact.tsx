@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, Linkedin, ArrowUpRight } from "lucide-react";
+import { Mail, Linkedin, ArrowUpRight, CalendarClock } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { PROFILE } from "../data/portfolio";
@@ -39,11 +39,40 @@ function Contact() {
       <div className="section-inner">
         <div className="section-head">
           <span className="eyebrow">Get in touch</span>
-          <h2>Let&apos;s build something reliable</h2>
+          <h2>Hiring an AI engineer? Let&apos;s talk.</h2>
           <p className="section-sub">
-            Hiring for AI Engineer (Production Agents &amp; Evals)? Reach out directly below —
-            I read everything and reply fast.
+            I&apos;m looking for an AI Engineer or Software Engineer role where I can ship
+            production agents, RAG, and eval infrastructure. Reach out directly below. I read
+            everything and reply fast.
           </p>
+        </div>
+
+        {PROFILE.availability && (
+          <p className="contact-availability">
+            <span className="contact-availability-dot" aria-hidden="true" />
+            {PROFILE.availability}
+          </p>
+        )}
+
+        <div className="contact-actions">
+          <a
+            className="btn btn--primary"
+            href={`mailto:${PROFILE.email}?subject=Let%27s%20talk`}
+          >
+            <Mail size={16} />
+            Email me
+          </a>
+          {PROFILE.bookingUrl && (
+            <a
+              className="btn btn--glass"
+              href={PROFILE.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CalendarClock size={16} />
+              Book a 15-min call
+            </a>
+          )}
         </div>
 
         <div className="contact-cards">

@@ -16,6 +16,7 @@ function getYouTubeId(url: string): string | null {
 
 function getThumbnailSrc(video: VideoWalkthrough, fallbackThumb?: string): string | undefined {
   if (video.thumbnailUrl) return video.thumbnailUrl;
+  if (video.posterUrl) return video.posterUrl;
   if (video.platform === "youtube" && !video.isPlaceholder) {
     const id = getYouTubeId(video.url);
     if (id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -161,7 +162,11 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                                   </div>
                                 )}
                                 <span className="video-card__platform">
-                                  {video.platform === "loom" ? "Loom" : "YouTube"}
+                                  {video.platform === "loom"
+                                    ? "Loom"
+                                    : video.platform === "file"
+                                      ? "Demo"
+                                      : "YouTube"}
                                 </span>
                                 <span className="video-card__duration">{video.duration}</span>
                                 <span className="video-card__play" aria-hidden="true">

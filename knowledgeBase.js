@@ -14,7 +14,7 @@ const KNOWLEDGE_BASE = `
 
 ### 1) Modernizing the Member Service: Feature Flag Sunsetting
 - **Situation:** I inherited a C#/.NET backend where critical provider timeout logic was gated behind a legacy feature flag (Feature650780). This created a "split-brain" codebase where logic was hard to maintain and tests were brittle.
-- **Task:** My goal was to fully "sunset" the flag, making the logic always-on, and decoupling the Settings Handler from the feature service to reduce architectural bloop.
+- **Task:** My goal was to fully "sunset" the flag, making the logic always-on, and decoupling the Settings Handler from the feature service to reduce architectural bloat.
 - **Action:**
   - I stripped out the IFeatureService injections across handlers and constants.
   - I refactored the ProviderResponseTimeoutTimerHandler to execute unconditionally.
@@ -61,7 +61,7 @@ const KNOWLEDGE_BASE = `
 - **Title:** AI Engineer | Full Stack
 - **Focus:** Building production GenAI and agentic AI systems (LLMs, RAG, multi-agent workflows) and shipping them as full-stack cloud products.
 - **Education / School:** Rochester Institute of Technology (RIT), MS Computer Science
-- **Links:** GitHub (https://github.com/chetanchandane), LinkedIn (https://www.linkedin.com/in/chetanchandane/), Medium (https://medium.com/@chetanchandane013), Email address (chetan.chandane2026@gmail.com)
+- **Links:** GitHub (https://github.com/chetanchandane), LinkedIn (https://www.linkedin.com/in/chetanchandane/), Medium (https://medium.com/@chetanchandane013), Email address (chetanchandane.ai@gmail.com)
 
 ## Relevant Coursework
 - Artificial Intelligence
@@ -324,7 +324,7 @@ const KNOWLEDGE_BASE = `
 
 ### 💬 Ask Chetan — Portfolio AI Chatbot
 **Aliases:** Ask Chetan, portfolio chatbot, Digital Twin, ChetanAI, portfolio chat  
-**Live:** https://chetanchandane.vercel.app  
+**Live:** https://chetanchandane.com  
 **Stack / Skills:** React, TypeScript, SCSS, MUI (Material-UI) icons, react-markdown, sessionStorage, Vercel serverless functions (Node.js), Express (local dev), Anthropic Claude Haiku (@anthropic-ai/sdk), context-injection / RAG-lite (no vector DB), dotenv
 
 **What it is (idea):**
