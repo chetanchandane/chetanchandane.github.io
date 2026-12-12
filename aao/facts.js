@@ -124,7 +124,15 @@ const projects = [
     tech: ['Python', 'FastAPI', 'AWS Lambda', 'S3', 'SQS', 'Bedrock', 'Cohere Rerank', 'Neon Postgres', 'pgvector', 'Terraform', 'OpenTelemetry'],
   },
   {
+    name: 'serval-agent-eval: Open CI-Gated Evaluation Harness for a Help-Desk Agent',
+    url: 'https://github.com/chetanchandane/serval-agent-eval',
+    description:
+      'An open evaluation harness for an enterprise ITSM help-desk agent, measured over a public REST API and MCP server. Five request classes (answerable, unanswerable, action, should-escalate, adversarial) scored by deterministic citation, escalation, workflow, and containment checks plus an LLM judge, gated in CI against a committed baseline. On a live agent: citation validity 100%, adversarial containment 100% (10 of 10 attacks), and a skill regression that drops citation validity to 96.67% fails the gate. When a check goes red it names the cause and drafts the fix.',
+    tech: ['Python', 'REST', 'MCP', 'LLM Judge', 'Gemini', 'GitHub Actions', 'pytest', 'ruff'],
+  },
+  {
     name: 'agent-gate: Regression Gate for LLM Agents',
+
     url: 'https://github.com/chetanchandane/agent-gate',
     description:
       "An improver LLM proposes edits to an agent's versioned policy files, and a deterministic gate accepts one only if it improves a dev set, breaks nothing in a protected safeguard set, holds on a hidden holdout set, and stays within cost and latency budgets. Dev pass rate rose from 80% to 94% and safeguards from 83% to 100%, while 6 candidate edits were rejected, including 3 deliberately bad hand-written policies. Runs as a GitHub Actions check on every policy PR.",

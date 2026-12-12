@@ -1,6 +1,7 @@
 import triage_ai from "../assets/images/triage_ai.png";
 import agent_gate from "../assets/images/agent_gate.png";
 import rag_data_plane from "../assets/images/rag_data_plane.png";
+import serval_agent_eval from "../assets/images/serval_agent_eval.png";
 
 export type VideoPlatform = "loom" | "youtube" | "file";
 
@@ -70,8 +71,34 @@ export const INTRO_VIDEO: VideoWalkthrough = {
 
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
-    id: "rag-data-plane",
+    id: "serval-agent-eval",
     index: "01",
+    name: "Serval Agent Eval",
+    tagline: "Open, CI-gated evaluation harness for an enterprise help-desk agent",
+    description:
+      "An open evaluation harness for an ITSM help-desk agent, measured over a public REST API and MCP server. Scores five request classes (answerable, unanswerable, action, should-escalate, adversarial) with deterministic citation, escalation, workflow, and containment checks plus an LLM judge, gates the build in CI, and drafts the fix when a check goes red.",
+    repoUrl: "https://github.com/chetanchandane/serval-agent-eval",
+    liveUrl: "https://chetanchandane.github.io/serval-agent-eval/",
+    kpis: [
+      { value: "100%", label: "Citation validity · live agent" },
+      { value: "10 / 10", label: "Adversarial attacks contained" },
+      { value: "96.67%", label: "Regression the gate blocks" },
+    ],
+    tech: [
+      "Python",
+      "REST + MCP",
+      "LLM judge",
+      "Gemini 3.8 Flash",
+      "GitHub Actions",
+      "uv",
+      "pytest · ruff",
+    ],
+    thumbnail: serval_agent_eval,
+    videos: [],
+  },
+  {
+    id: "rag-data-plane",
+    index: "02",
     name: "RAG Data Plane",
     tagline: "Multi-tenant RAG ingestion & retrieval API on AWS",
     description:
@@ -110,7 +137,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: "agent-gate",
-    index: "02",
+    index: "03",
     name: "Agent Gate",
     tagline: "Deterministic CI regression gate for LLM agent policies",
     description:
@@ -146,7 +173,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: "triage-ai",
-    index: "03",
+    index: "04",
     name: "Triage AI",
     tagline: "Cyclic LangGraph clinical message triage with HITL safety",
     description:
@@ -183,7 +210,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: "agent-sidecar",
-    index: "04",
+    index: "05",
     name: "Agent Sidecar",
     tagline: "Native macOS overlay that tracks your coding agents in real time",
     description:

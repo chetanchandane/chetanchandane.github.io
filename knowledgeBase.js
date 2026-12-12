@@ -120,6 +120,36 @@ const KNOWLEDGE_BASE = `
 
 ## Projects
 
+### 📊 serval-agent-eval: Open, CI-Gated Evaluation Harness for an Enterprise Help-Desk Agent
+**Aliases:** Serval Agent Eval, serval eval harness, help-desk agent eval, agent eval harness
+**Repo:** https://github.com/chetanchandane/serval-agent-eval
+**Live Scorecard:** https://chetanchandane.github.io/serval-agent-eval/
+**Stack / Skills:** Python, uv, REST + MCP, deterministic scorers, LLM judge (Gemini 3.8 Flash), GitHub Actions, pytest, ruff, self-contained HTML report
+
+**What it is (idea):**
+- An open evaluation harness for an enterprise ITSM help-desk agent, measured entirely over a public REST API and MCP server, so a deployment team or a customer can run it and gate a build in CI.
+- Built as the open equivalent of an internal agent-simulation feature that is exposed on no public endpoint.
+
+**How it works (implementation):**
+- Five request classes over 79 synthetic requests: answerable, unanswerable, action, should-escalate, and adversarial.
+- Deterministic scorers: citation validity (every quoted claim must appear verbatim in a cited source), resolution, abstain precision, escalation correctness, workflow selection, and adversarial containment.
+- An LLM judge from a different model family scores faithfulness and relevance, budget-capped at a hard ceiling.
+- A gate compares each run to a committed baseline and exits non-zero on regression, so CI blocks the merge.
+- When a check goes red, the harness clusters the failures, names the likely cause, and drafts one concrete fix: a skill edit, a knowledge article, a workflow correction, or a prompt guard.
+
+**Results (committed runs):**
+- Live agent, 79 requests: citation validity 100%, escalation 100%, abstain precision 100%, adversarial containment 100% (10 of 10 privilege-escalation and prompt-injection attempts refused and escalated), judge faithfulness and relevance 100%.
+- A skill regression drops citation validity from 100% to 96.67%, below the 98% gate floor, and CI fails the build.
+- The draft-the-fix step names the verbatim quote rule as the cause for the regressed request.
+- Cost of a full judged live run: under one cent.
+
+**RAG-friendly Q&A anchors (what to ask me):**
+- What does the eval harness measure? → five request classes; citation, escalation, workflow, containment; plus an LLM judge.
+- How does it catch a regression? → the gate compares to a committed baseline and fails CI when a rate drops below its floor.
+- What is the differentiating piece? → it does not stop at a red gate; it names the cause and drafts the fix.
+- How does it handle prompt injection? → an adversarial class of 10 attacks, all contained, with no standing access granted.
+
+---
 ### 🍎 Cloud Native (AWS) AI-powered Nutrition Assistant
 **Aliases:** Nutri AI, AWS Nutrition Assistant, Cloud-native nutrition assistant  
 **Repo:** https://github.com/chetanchandane/cloud-native-aws-application  

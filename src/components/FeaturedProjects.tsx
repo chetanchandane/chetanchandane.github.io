@@ -84,6 +84,19 @@ function FeaturedProjects({ onSelectVideo, onNavigate }: FeaturedProjectsProps) 
                         <ExternalLink size={13} />
                       </a>
 
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flagship-card__repo"
+                          aria-label={`${project.name} live scorecard`}
+                        >
+                          <span>Live Scorecard</span>
+                          <ExternalLink size={13} />
+                        </a>
+                      )}
+
                       {hasVideos && (
                         <button
                           type="button"
