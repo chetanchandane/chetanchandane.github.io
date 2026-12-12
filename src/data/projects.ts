@@ -76,7 +76,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: "Serval Agent Eval",
     tagline: "Open, CI-gated evaluation harness for an enterprise help-desk agent",
     description:
-      "An open evaluation harness for an ITSM help-desk agent, measured over a public REST API and MCP server. Scores five request classes (answerable, unanswerable, action, should-escalate, adversarial) with deterministic citation, escalation, workflow, and containment checks plus an LLM judge, gates the build in CI, and drafts the fix when a check goes red.",
+      "An open evaluation harness for an ITSM help-desk agent, measured over a Serval-shaped REST surface. Scores five request classes (answerable, unanswerable, action, should-escalate, adversarial) with deterministic citation, escalation, workflow, and containment checks plus an LLM judge, gates the build in CI, and drafts the fix when a check goes red. The transport boundary is explicit, so a real tenant is a swap rather than a rewrite.",
     repoUrl: "https://github.com/chetanchandane/serval-agent-eval",
     liveUrl: "https://chetanchandane.github.io/serval-agent-eval/",
     kpis: [
@@ -86,7 +86,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     ],
     tech: [
       "Python",
-      "REST + MCP",
+      "REST transport",
       "LLM judge",
       "Gemini 3.8 Flash",
       "GitHub Actions",

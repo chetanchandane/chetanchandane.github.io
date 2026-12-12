@@ -124,11 +124,12 @@ const KNOWLEDGE_BASE = `
 **Aliases:** Serval Agent Eval, serval eval harness, help-desk agent eval, agent eval harness
 **Repo:** https://github.com/chetanchandane/serval-agent-eval
 **Live Scorecard:** https://chetanchandane.github.io/serval-agent-eval/
-**Stack / Skills:** Python, uv, REST + MCP, deterministic scorers, LLM judge (Gemini 3.8 Flash), GitHub Actions, pytest, ruff, self-contained HTML report
+**Stack / Skills:** Python, uv, REST transport, deterministic scorers, LLM judge (Gemini 3.8 Flash), GitHub Actions, pytest, ruff, self-contained HTML report
 
 **What it is (idea):**
-- An open evaluation harness for an enterprise ITSM help-desk agent, measured entirely over a public REST API and MCP server, so a deployment team or a customer can run it and gate a build in CI.
+- An open evaluation harness for an enterprise ITSM help-desk agent, measured over a Serval-shaped REST surface, so a deployment team or a customer can run it and gate a build in CI.
 - Built as the open equivalent of an internal agent-simulation feature that is exposed on no public endpoint.
+- No Serval instance was available, so the demo runs on a mock transport that mirrors the documented API shapes. The agent being measured is a real LLM, and the transport seam is explicit, so a real tenant is a swap rather than a rewrite.
 
 **How it works (implementation):**
 - Five request classes over 79 synthetic requests: answerable, unanswerable, action, should-escalate, and adversarial.
