@@ -124,6 +124,7 @@ const KNOWLEDGE_BASE = `
 **Aliases:** Serval Agent Eval, serval eval harness, help-desk agent eval, agent eval harness
 **Repo:** https://github.com/chetanchandane/serval-agent-eval
 **Live Scorecard:** https://chetanchandane.github.io/serval-agent-eval/
+**Walkthrough Video:** https://youtu.be/3tMilsLDzTM
 **Stack / Skills:** Python, uv, REST transport, deterministic scorers, LLM judge (Gemini 3.8 Flash), GitHub Actions, pytest, ruff, self-contained HTML report
 
 **What it is (idea):**

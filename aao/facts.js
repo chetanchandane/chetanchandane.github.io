@@ -126,6 +126,7 @@ const projects = [
   {
     name: 'serval-agent-eval: Open CI-Gated Evaluation Harness for a Help-Desk Agent',
     url: 'https://github.com/chetanchandane/serval-agent-eval',
+    video: 'https://youtu.be/3tMilsLDzTM',
     description:
       'An open evaluation harness for an enterprise ITSM help-desk agent, measured over a Serval-shaped REST surface. Five request classes (answerable, unanswerable, action, should-escalate, adversarial) scored by deterministic citation, escalation, workflow, and containment checks plus an LLM judge, gated in CI against a committed baseline. On a live agent: citation validity 100%, adversarial containment 100% (10 of 10 attacks), and a skill regression that drops citation validity to 96.67% fails the gate. When a check goes red it names the cause and drafts the fix. Built on a mock transport mirroring the documented API shapes, since no tenant was available; the transport seam is explicit.',
     tech: ['Python', 'REST', 'LLM Judge', 'Gemini', 'GitHub Actions', 'pytest', 'ruff'],

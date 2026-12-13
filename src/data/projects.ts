@@ -94,7 +94,19 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "pytest · ruff",
     ],
     thumbnail: serval_agent_eval,
-    videos: [],
+    videos: [
+      {
+        id: "serval-agent-eval-walkthrough",
+        title:
+          "Catching Silent AI Agent Regressions with a CI Eval Gate (Serval Agent Eval)",
+        duration: "04:22",
+        metricDescription:
+          "A skill edit drops citation validity from 100% to 96.67% and the gate fails CI. The harness then names the cause and drafts the fix. 79 requests, 5 classes, $0.0098 per judged run.",
+        platform: "youtube",
+        url: "https://youtu.be/3tMilsLDzTM",
+        isPlaceholder: false,
+      },
+    ],
   },
   {
     id: "rag-data-plane",

@@ -163,7 +163,11 @@ function staticBody() {
             ${projects
               .map(
                 (p) =>
-                  `<li><h3>${link(p.url, p.name)}</h3><p>${esc(p.description)}</p><p>Tech: ${esc(p.tech.join(', '))}</p></li>`
+                  `<li><h3>${link(p.url, p.name)}</h3><p>${esc(p.description)}</p><p>Tech: ${esc(p.tech.join(', '))}</p>${
+                    p.video
+                      ? `<p>${link(p.video, 'Walkthrough video')}</p>`
+                      : ''
+                  }</li>`
               )
               .join('\n            ')}
           </ul>
@@ -202,7 +206,12 @@ function llmsTxt() {
 
 ## Projects
 
-${projects.map((p) => `- [${p.name}](${p.url}): ${p.description}`).join('\n')}
+${projects
+  .map(
+    (p) =>
+      `- [${p.name}](${p.url}): ${p.description}${p.video ? ` Walkthrough video: ${p.video}` : ''}`
+  )
+  .join('\n')}
 
 ## Experience
 
