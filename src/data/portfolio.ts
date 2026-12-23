@@ -14,10 +14,10 @@ export const PROFILE = {
   eyebrow: "AI Engineer · Production Agents & Evals",
   headline: "I build production AI agents, multi-tenant RAG, and the eval gates that prove they work.",
   lede:
-    "MS CS from RIT. Focused on verifiable LLM systems — tenant-isolated retrieval, deterministic CI policy gates, runtime guardrails, and sub-second cloud inference.",
+    "MS CS from RIT. Focused on verifiable LLM systems — tenant-isolated retrieval, deterministic CI policy gates, and runtime guardrails.",
   email: "chetanchandane.ai@gmail.com",
   /** One-line availability note shown in the hero and contact section */
-  availability: "Open to AI Engineer & Software Engineer roles now — available immediately, open to relocation.",
+  availability: "Open to AI Engineer & Software Engineer roles — available Jan 2027, open to relocation.",
   /** Optional scheduling link (Cal.com / Calendly). Leave empty to hide the booking CTA. */
   bookingUrl: "",
   github: "https://github.com/chetanchandane",
